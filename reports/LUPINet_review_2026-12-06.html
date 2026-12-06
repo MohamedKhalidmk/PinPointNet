@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUPINet literature review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a working engineering memo for two co-authors; calm, exact, conclusion first.
+   IDEA: a pump test-bench report: dark graphite bench sheet, one pump-red accent like a casing.
+   PICTURE: an H(Q) and η(Q) chart showing what the student sees (one nameplate point) vs the teacher (whole head curve).
+   COLOUR and TYPE: graphite ground in both themes (user asked: no blue, white or beige), pump red accent, warm grey support; IBM Plex Sans + Condensed titles.
+   LAYOUT: title band with figure, findings first, then one band per question, sources last. */
+:root{color-scheme:dark;--bg:#17171a;--bg2:#1f1f23;--line:#34343a;--ink:#ecebe7;--mut:#a9a7a1;--red:#ff5a36;--rose:#f3b2a1;--grey:#8d8b86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px);border-top:1px solid var(--line)}
+.wrap{max-width:1100px;margin:0 auto}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 18px}
+h1{font-size:clamp(32px,4.6vw,50px)}
+h2{font-size:clamp(26px,3vw,36px);color:var(--ink)}
+p,li{max-width:74ch}
+a{color:var(--rose);text-underline-offset:2px}
+.lede{font-size:18px;color:var(--ink)}
+.mut{color:var(--mut);font-size:14px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,44px);align-items:center}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+.fig{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:10px}
+.fig svg{width:100%;height:auto;display:block}
+nav.scroll{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:12px max(5vw,16px);background:#121214;border-top:1px solid var(--line)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:14px;min-height:40px;display:flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--red);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.find{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:8px}
+.find div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.find b{display:block;font-size:17px;margin-bottom:4px;color:var(--rose)}
+table{border-collapse:collapse;width:100%;margin:14px 0 22px;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600;font-size:13.5px}
+td:first-child{font-weight:600}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:4px;border:1px solid var(--grey);color:var(--mut);white-space:nowrap}
+.hi{border-color:var(--red);color:var(--red)}
+.flag{color:var(--red);font-weight:600}
+ol.src{font-size:14px;color:var(--mut)}ol.src li{margin-bottom:6px;max-width:none}
+code{overflow-wrap:anywhere;font-size:14px;background:#26262b;padding:1px 5px;border-radius:4px}
+.callout{border-left:3px solid var(--red);padding:4px 0 4px 16px;margin:18px 0}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band" style="border-top:0">
+ <div class="wrap top">
+  <div>
+   <h1>LUPINet: the gap is the absolute curve of an unseen pump</h1>
+   <p class="lede">A review of data, privileged information, prior work, hand reconstruction, fair evaluation and fallback options, for Khaled and the mechanical engineering co-author.</p>
+   <p class="mut">6 December 2026. Every claim links to a numbered source at the end. <span class="flag">Red</span> marks things that are unverified or need a decision. Findings come first; recommendations follow.</p>
+  </div>
+  <div class="fig" role="img" aria-label="Sketch of a head curve and an efficiency curve against flow. The student sees only the rated duty point; the teacher also sees the whole head curve during training.">
+   <svg viewBox="0 0 560 305" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif">
+    <line x1="60" y1="280" x2="530" y2="280" stroke="#55555c"/>
+    <line x1="60" y1="280" x2="60" y2="30" stroke="#55555c"/>
+    <text x="520" y="302" fill="#a9a7a1" font-size="13" text-anchor="end">flow Q</text>
+    <text x="52" y="40" fill="#a9a7a1" font-size="13" text-anchor="end">H, η</text>
+    <path d="M60 112 C 200 118, 330 150, 500 255" fill="none" stroke="#8d8b86" stroke-width="3" stroke-dasharray="7 6"/>
+    <line x1="140" y1="200" x2="164" y2="200" stroke="#8d8b86" stroke-width="3" stroke-dasharray="7 6"/>
+    <text x="170" y="205" fill="#c9c7c1" font-size="13">head H(Q)</text>
+    <text x="170" y="222" fill="#8d8b86" font-size="12">teacher only, in training</text>
+    <path d="M60 280 C 140 150, 230 92, 310 88 S 450 120, 510 190" fill="none" stroke="#ff5a36" stroke-width="3.5"/>
+    <text x="150" y="132" fill="#ff5a36" font-size="13" text-anchor="end">target η(Q)</text>
+    <circle cx="300" cy="88" r="7" fill="#17171a" stroke="#f3b2a1" stroke-width="3"/>
+    <line x1="300" y1="95" x2="300" y2="280" stroke="#f3b2a1" stroke-dasharray="3 4"/>
+    <text x="300" y="60" fill="#f3b2a1" font-size="13" text-anchor="middle">rated duty point</text>
+    <text x="300" y="76" fill="#a9a7a1" font-size="12" text-anchor="middle">Q, H, n, P, D2: all the student gets</text>
+   </svg>
+   <p class="mut" style="margin:6px 8px 4px">The 970-pump paper predicts the shape after dividing by the best-efficiency point. LUPINet must predict the level as well.</p>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#findings">Findings</a><a href="#data">Datasets</a><a href="#pi">Privileged info</a><a href="#prior">Prior work</a><a href="#recon">Hand reconstruction</a><a href="#eval">Fair evaluation</a><a href="#pivots">Pivots and venues</a><a href="#next">Recommendations</a><a href="#unsure">Uncertain</a><a href="#sources">Sources</a>
+</nav>
+
+<section class="band" id="findings"><div class="wrap">
+ <h2>🧭 Findings at a glance</h2>
+ <div class="find">
+  <div><b>The competing paper predicts shape, not level</b>Narváez-Cuadro et al. (970 pumps) predict H/H<sub>BEP</sub> and η/η<sub>BEP</sub> from Q/Q<sub>BEP</sub> and n<sub>Q</sub>. They assume the best-efficiency point (BEP) is given, and they never predict η<sub>BEP</sub> itself. Their abstract does not say whether the test split is by pump or by point [1].</div>
+  <div><b>No free, large set of full η(Q) curves exists</b>The big public databases (US DOE, 27,800 records) hold only BEP flow, head, diameter and speed, with no curves and no efficiency [2]. The open curve sets are small polynomial fits: TU Darmstadt with 296 types [3] and solaR with 124 Grundfos pumps [4]. Manufacturer curves are plentiful, but their terms forbid redistribution [5][6][7].</div>
+  <div><b>Catalogue η is noisy at the scale of your errors</b>Catalogues state ISO 9906 grade 3B, which allows η to fall 7 % (relative) below the curve [8][9]. Your three 1710 values (88.3 to 91.3 %) all sit inside that band. An η error below about 1.5 points cannot be claimed as accuracy against catalogue labels.</div>
+  <div><b>Hand-rebuilt geometry is not privileged information</b>Geometry rebuilt from (Q, H, n) by design rules is a fixed function of the nameplate, so it adds no new information. Any gain from it is inductive bias, which is exactly the confound Provodin et al. warn about [10]. Use it as features and as a baseline instead.</div>
+  <div><b>The head curve is a near-oracle</b>Privileged information (PI) that predicts the label too well can make LUPI students worse, not better [11][12]. Keep the head curve, but add weaker PI (NPSHr, shut-off head, Q<sub>BEP</sub>/Q<sub>rated</sub>) as a sweep.</div>
+  <div><b>Four things are still novel</b>(1) The <i>absolute</i> η(Q) curve of an unseen pump from nameplate data, scored with a pump-level holdout. (2) A physics prior plus an ML residual across sizes. (3) Any use of PI for turbomachinery performance curves. (4) A Provodin-style controlled test of the three LUPI variants on real engineering data.</div>
+ </div>
+ <p class="callout"><b>One decision changes everything:</b> what “nameplate P” means. If P is the <i>shaft power at the rated point</i>, then η<sub>rated</sub> = ρgQH/P is given exactly and the student already knows one point of the curve. If it is the <i>motor rating</i>, rounded up to a standard frame size, it only bounds η from below. <span class="flag">Decide this before any experiment.</span> The realistic field case is the motor rating.</p>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+ <h2>🗂️ Datasets of full pump curves</h2>
+ <p>Nothing on Zenodo, Mendeley, figshare, Kaggle or Harvard Dataverse turned up with pump <i>curves</i>, only vibration and fault data [13]. Absence is not proven, because the Zenodo API timed out during the search.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Source</th><th>Size</th><th>Measured or calculated</th><th>Licence</th><th>How to get it</th></tr></thead>
+  <tbody>
+  <tr><td>Xylem/Goulds 1710 brochure (in hand)</td><td>28 sizes, 220 curves</td><td>Grade-3B catalogue curves; 64 of 176 trimmed curves follow the trim laws exactly, so they are calculated (project data card)</td><td>Non-commercial use only, no public redistribution [7]</td><td>Done; exact vector extraction</td></tr>
+  <tr><td>TU Darmstadt, TUdatalib 3435</td><td>296 pump types (chemical, building booster, test-rig pumps)</td><td>Fits to manufacturer curves: Δp quadratic and power cubic in (q, n). There is <b>no η field</b>; η = Δp·q/P [3][14]. <span class="flag">Unverified: whether P is shaft or electrical power.</span> If electrical, η is wire-to-water.</td><td>CC BY 4.0, DOI 10.48328/tudatalib-833 [3]</td><td>Browser download only (a bot wall blocks scripts). Read the ReadMe first.</td></tr>
+  <tr><td>solaR <code>pumpCoef</code> (R/CRAN)</td><td>124 Grundfos SP submersible pumps</td><td>Quadratic H and η coefficients fitted to Grundfos selection-tool curves; size confirmed by loading the file [4]</td><td>Package is GPL-3; <span class="flag">licence of the data itself unclear</span></td><td><code>data(pumpCoef)</code>, minutes</td></tr>
+  <tr><td>US DOE certification database (CCMS)</td><td>27,800 records, about 60 brands</td><td>BEP flow, BEP head, full impeller diameter, speed, PEI. <b>No curves, no η.</b> The 7 test points per pump stay private [2][15].</td><td>Public domain</td><td>One-click CSV</td></tr>
+  <tr><td>Hydraulic Institute Energy Rating</td><td>Not counted</td><td>Flow, head and input power at 3 load points (75/100/110 % BEP). Input power includes the motor, so η is wire-to-water [16].</td><td><span class="flag">Terms not checked</span></td><td>Per-record search; no bulk download found</td></tr>
+  <tr><td>Narváez-Cuadro et al.</td><td>970 pumps, 4 types</td><td>Normalised curves; <span class="flag">source and data release not stated</span> [1]</td><td>Unknown</td><td>Your email is out; Pérez-Sánchez (UPV Valencia) is the senior author</td></tr>
+  <tr><td>Redawn pump-as-turbine database</td><td>34 pumps (about 18 KSB Etanorm)</td><td>Measured pump-mode and turbine-mode curves [17]</td><td>Paper CC BY; data not attached</td><td>Email the Naples authors</td></tr>
+  <tr><td>Chai et al. 2025, Table A.1 (in hand)</td><td>63 pumps</td><td>Real geometry, design-point η only, no rpm [18]</td><td>Paper table</td><td>Already extracted</td></tr>
+  <tr><td>Luo 2022 / Huang 2020 / Yu 2024</td><td>30 / 10 / 141 pumps</td><td>Measured full curves plus geometry (Luo, Huang); shut-off head only (Yu) [18]</td><td>“On request”</td><td>Emails (already listed in <code>geometry_sources.md</code>)</td></tr>
+  <tr><td>KSB, Grundfos, Wilo, Sulzer, Ebara, Pedrollo, Flowserve…</td><td>Thousands of models</td><td>Grade 3B where stated (Grundfos, KSB, Xylem e-SV, Ebara, Pedrollo) [5][6][9][19]</td><td>Grundfos forbids copying, derivative works and scraping [5]; KSB forbids distribution without consent [6]; <span class="flag">others unchecked</span></td><td>PDF booklets; KSB offers a free VDI 3805 sheet-4 ZIP (circulator, inline and drainage pumps; no Etanorm) [20]</td></tr>
+  <tr><td>Aggregators: PUMP-FLO, Spaix</td><td>PUMP-FLO: over 80 makers and 135,000 curves; Spaix: over 100 makers [21][22]</td><td>Manufacturers' digital curves</td><td>Commercial</td><td>The only realistic route to a large licensed set: ask for an academic data licence</td></tr>
+  </tbody>
+ </table></div>
+ <p><b>Ground-truth recommendation for efficiency.</b> Use the manufacturer's numerically generated value as the label: the Xylem Solver/Xylect datasheet (89.15 % for the check pump). It is the value the maker quotes and stands behind. The printed iso-efficiency lines (88.29 %) are contours interpolated across trims, a third of which are calculated, and the true peak lies inside the innermost line, so they read low. The H/P-derived value (91.3 %) is the odd one out. Your vector extraction was validated to within 0.08 kW of the datasheet, so digitising error does not explain it. The likely cause is an inconsistency between Xylem's own drawn H and P curves (<span class="flag">my inference</span>).</p>
+ <p>A practical scheme: take the curve <i>shape</i> from H/P, then shift it so that η<sub>BEP</sub> matches the datasheet on every size where a datasheet exists. Fit one global offset to use where none exists. Flag or down-weight the calculated trim curves. State the label noise floor in the paper.</p>
+</div></section>
+
+<section class="band" id="pi"><div class="wrap">
+ <h2>🔒 Privileged information candidates</h2>
+ <p>Each candidate is rated on three things: signal for the η curve <i>beyond</i> the nameplate, leakage risk (how far it fixes η by itself), and availability in public data. Full reasoning and per-row sources are in the research notes [10][11][12][23].</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Candidate</th><th>Signal</th><th>Leakage</th><th>Availability</th><th>Verdict</th></tr></thead>
+  <tbody>
+  <tr><td>Power curve P(Q)</td><td>High</td><td><span class="tag hi">total</span></td><td>High</td><td>Ablation only: with H(Q) it gives η exactly</td></tr>
+  <tr><td>Full head curve H(Q)</td><td>High</td><td><span class="tag hi">high</span></td><td>High</td><td>Keep, but report it as a near-oracle and show the teacher's error [11][12]</td></tr>
+  <tr><td>η<sub>BEP</sub>, MEI, total measured losses</td><td>High</td><td><span class="tag hi">high</span></td><td>High (EU)</td><td>Never as PI: they are pieces of the label</td></tr>
+  <tr><td>Shut-off head H<sub>0</sub></td><td>Medium</td><td><span class="tag">low–med</span></td><td>High</td><td>Good low-dimensional PI</td></tr>
+  <tr><td>Q<sub>BEP</sub>/Q<sub>rated</sub>, H<sub>BEP</sub></td><td>Medium–high</td><td><span class="tag">medium</span></td><td>High</td><td>Good when the rated point is not the BEP</td></tr>
+  <tr><td>NPSHr curve</td><td>Low–medium</td><td><span class="tag">low</span></td><td>High</td><td>The weak, non-leaky end of a PI-strength sweep</td></tr>
+  <tr><td>Real 1D geometry (b2, β2, Z, area ratio)</td><td>Medium–high</td><td><span class="tag">low</span></td><td>Low: 63 pumps at the design point; 30 more on request [18]</td><td>The ideal PI; designers choose within a wide area-ratio band at a given n<sub>s</sub> [24]</td></tr>
+  <tr><td>Geometry hand-rebuilt by design rules</td><td>About 0 beyond the nameplate</td><td><span class="tag">low</span></td><td>Unlimited</td><td>Features and baseline, not PI (see the hand-reconstruction section)</td></tr>
+  <tr><td>Loss fractions (hydraulic, volumetric, disk friction)</td><td>Medium if from real geometry</td><td><span class="tag hi">med–high</span></td><td>Low</td><td>Fractions only, never totals</td></tr>
+  <tr><td>Stages, impeller type, casing type, trim range</td><td>Medium</td><td><span class="tag">low</span></td><td>High</td><td>Usually known in the field, so treat them as <i>features</i></td></tr>
+  <tr><td>Manufacturer, hydraulic family</td><td>Medium</td><td><span class="tag">group leak</span></td><td>High</td><td>Use as cross-validation groups, not inputs</td></tr>
+  <tr><td>ISO 9906 tolerance grade</td><td>Low for the mean</td><td><span class="tag">none</span></td><td>Medium</td><td>PI for the noise (GPC+-style heteroscedastic models)</td></tr>
+  <tr><td>Roughness, wear-ring clearance, CFD loss maps</td><td>Low–medium</td><td><span class="tag">low–med</span></td><td>Low</td><td>No public data for catalogue pumps; CFD only for pretraining</td></tr>
+  <tr><td>Later field measurements (1–3 test points)</td><td>High</td><td><span class="tag">medium</span></td><td>Simulated from curves</td><td>Better as a few-shot input; see Pivots</td></tr>
+  </tbody>
+ </table></div>
+ <p><b>Shortlist:</b> a strength sweep of NPSHr (weak), then H<sub>0</sub> + Q<sub>BEP</sub>/Q<sub>rated</sub> (medium), then the full H(Q) (strong). Add real geometry on the Chai and Luo subsets if Luo's data arrives. The sweep itself answers the reviewer question “does LUPI gain grow with PI strength, or collapse at the top?” [11][12].</p>
+</div></section>
+
+<section class="band" id="prior"><div class="wrap">
+ <h2>📚 Prior work and what is still novel</h2>
+ <p><b>The 970-pump paper.</b> Narváez-Cuadro, Coronado Hernández, Pérez Sánchez, Sánchez Romero and Ramos, ECWS-10, published on Sciforum on 19 Nov 2026; abstract only, no DOI yet [1].</p>
+ <ul>
+  <li><b>Method:</b> MATLAB regressors with 5-fold cross-validation and a 20 % test set. Adding n<sub>Q</sub> lifts R² from 0.795 to 0.985 (single-stage, head) and from 0.819 to 0.960 (submersible, efficiency).</li>
+  <li><b>Setting:</b> the abstract itself says manufacturers give the BEP, which confirms that their setting assumes the BEP is known.</li>
+  <li><b>R² is inflated by construction:</b> η/η<sub>BEP</sub> = 1 at q = 1 for every pump, and q alone already explains 0.8–0.9 of the variance. <span class="flag">Whether their split is by pump is unverified; point-level leakage is a guess until the full text appears.</span></li>
+  <li><b>Same group, earlier:</b> normalised curves for 181 pumps-as-turbines [25], and affinity laws modified for pumps-as-turbines at variable speed [26].</li>
+ </ul>
+ <p><b>Physics correlations.</b></p>
+ <ul>
+  <li><b>HI 20.3-2020</b> estimates attainable BEP efficiency only, with a deviation band of about ±2.5 points in its example. It gives no curve shape [27].</li>
+  <li><b>The Europump 2003 guide</b> was built from catalogue BEP points. It found that the Anderson correction fits poorly and chose its own correction with “no strict theoretical justification” [28].</li>
+  <li><b>EU 547/2012</b> gives a BEP-efficiency polynomial in ln n<sub>s</sub> and ln Q, which is a market-percentile <i>minimum</i>. <span class="flag">A revision is in progress; check its status before submission</span> [29].</li>
+  <li><b>Gülich's η<sub>opt</sub>(n<sub>q</sub>, Q)</b> form is confirmed only through a Waterloo thesis that quotes it. <span class="flag">The exponent and the book's stated scatter are unverified; they need the book</span> [30].</li>
+  <li><b>Curve shape:</b> KSB describes the shape trend only qualitatively: a flat η peak at low n<sub>q</sub> and a pointed one at high n<sub>q</sub> [31]. No closed-form η/η<sub>BEP</sub> = f(q, n<sub>q</sub>) correlation was found.</li>
+  <li><b>Accuracy:</b> no published test of these correlations against measured catalogue curves exists, so that benchmark is itself a contribution.</li>
+ </ul>
+ <p><b>Hybrid physics-ML and transfer learning.</b> None of this work predicts an unseen machine from nameplate data.</p>
+ <ul>
+  <li>Transfer learning for pump curves needs data from the target pump (Ke 2025) [32].</li>
+  <li>Affinity law plus a Gaussian process covers one pump across speeds (Liu 2022) [33].</li>
+  <li>Compressor speedlines are fitted as superellipses from sparse measurements (Akiev 2026) [34].</li>
+  <li>TabPFN has been applied to heat-pump maps (Vadadkar 2026). <span class="flag">Its DOI is unverified.</span></li>
+  <li>Earlier pump work needs geometry, splits by point, or predicts a single point: Huang 2020, Luo 2022/2025, Han 2019, Chai 2025 (all in <code>related_work.md</code>).</li>
+ </ul>
+ <p><b>LUPI, distillation and multi-task learning for small tabular regression.</b></p>
+ <ul>
+  <li><b>Provodin et al. (TMLR 2025):</b> once baselines are trained to convergence, generalized distillation and TRAM gains vanish on four real datasets [10].</li>
+  <li><b>Over-strong PI:</b> Ortiz-Jimenez (ICML 2023) shows it hurts [11]. Yang (NeurIPS 2022) shows the effect on the student is non-monotone [12].</li>
+  <li><b>New in 2026:</b>
+   <ul>
+    <li>Bokov et al.: a PAC-Bayes bound on how much PI <i>could</i> help. Cite it and distinguish it from our realised LUPI gain [35].</li>
+    <li>Milanesio et al.: an analytical theory of auxiliary-task learning, which supports the multi-task variant [36].</li>
+    <li>Ding and Akoglu: PI in tabular foundation models [37].</li>
+   </ul></li>
+  <li><b>Trees:</b> Yan et al. 2023 offer a gradient-boosting LUPI baseline [38].</li>
+  <li><b>TabPFN:</b> v2 appeared in <i>Nature</i> 2025 [39].</li>
+  <li><b>Closest engineering LUPI paper:</b> Mazloom 2026, which still has no zeroed-PI or self-distillation control (<code>related_work.md</code>).</li>
+ </ul>
+ <p><b>What is not novel:</b> normalised curves from n<sub>s</sub> on large catalogues; BEP-only efficiency estimates; physics-plus-residual models for one pump; transfer learning and TabPFN for performance maps; generalized distillation, TRAM, chained models, and the LUPI-gain ratio itself.</p>
+ <p><b>What is still novel:</b> the absolute η(Q) curve of an unseen pump from nameplate data with a pump-level holdout; a composed physics prior (η<sub>BEP</sub> correlation × shape × affinity and trim laws) with an ML residual across sizes; PI for turbomachinery performance curves; a controlled three-variant LUPI test; and a pump-level benchmark of the classical correlations.</p>
+</div></section>
+
+<section class="band" id="recon"><div class="wrap">
+ <h2>✏️ Hand reconstruction by the engineers</h2>
+ <p><b>Feasible: yes.</b> Rebuilding main dimensions from (Q, H, n) is standard practice in Gülich ch. 7, Lobanoff & Ross, and Anderson's area-ratio method [40][41][24]. Tools such as CFturbo and Vista CPD start from exactly the same design point [42][43]. An automated version (Hassan et al. 2024) goes from BEP head, flow and speed to D1, D2, Z, blade angles and b2 [44].</p>
+ <p><b>Time per pump:</b> <span class="flag">no published figure was found.</span> A reasonable guess is 0.5–2 hours by hand with a spreadsheet, minutes in a 1D tool, and days if blades and volute are drawn. Measure it in the expert study rather than cite a number.</p>
+ <p><b>Accuracy.</b></p>
+ <ul>
+  <li><b>Generic 1D method, many pumps:</b> on 30 tested pumps, Fatsis et al. 2008 report a mean error of 5.2 % on head and 7.3 % on efficiency, with a worst case of about 11 % [45].</li>
+  <li><b>Loss model, few pumps:</b> on 3 pumps, the errors are 6.1 % (head) and 5.5 % (η) [46].</li>
+  <li><b>Tuned single-pump models</b> reach 2–5 %, but only after calibration or with CFD input [44][47].</li>
+ </ul>
+ <p>So a 1D estimate is about as accurate as the grade-3B tolerance on the catalogue labels themselves.</p>
+ <p class="callout"><b>Privileged information or baseline?</b> If the engineers rebuild geometry only from the nameplate and fixed rules, the result is a function of the nameplate. It carries no new information, so it is feature engineering. Calling it PI would hand reviewers the Provodin objection directly [10].</p>
+ <p>Use it three ways:</p>
+ <ol>
+  <li>Rule-based geometry and the 1D-model η(Q) as <b>features for every model</b>, including the no-PI twin.</li>
+  <li>The 1D model, with a globally refit correction, as a <b>physics baseline</b>.</li>
+  <li>Engineer estimates of η(Q) as the <b>expert baseline</b>.</li>
+ </ol>
+ <p>Only <i>real</i> geometry, or engineer judgement drawing on information outside the nameplate, counts as PI. The clean ablation compares three models: a teacher on rule-built geometry, a teacher on real geometry, and a student on nameplate plus rule-built geometry. If the first and third match, the “PI” was feature engineering.</p>
+</div></section>
+
+<section class="band" id="eval"><div class="wrap">
+ <h2>⚖️ Fair evaluation</h2>
+ <p>These are the controls that make a LUPI gain believable after Provodin. Each comes from a named source [10][48–55].</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Control</th><th>What it rules out</th><th>Source</th></tr></thead>
+  <tbody>
+  <tr><td>Converged no-PI twin: same architecture, features (including rule-based geometry), epochs and tuning budget</td><td>Gains from undertrained baselines</td><td>[10]</td></tr>
+  <tr><td>Zeroed PI, permuted PI and random-feature PI; a zero/constant teacher</td><td>Architecture or target-scaling artifacts</td><td>[10][48]</td></tr>
+  <tr><td>Self-distillation and born-again twins</td><td>Distillation acting as mere regularisation</td><td>[49][50]</td></tr>
+  <tr><td>Report teacher–student fidelity, and check that the oracle is significantly better than the student before quoting LUPI gain</td><td>An unstable ratio when B ≈ C</td><td>[51]</td></tr>
+  <tr><td>PI-strength sweep (NPSHr → H<sub>0</sub> → H(Q))</td><td>The “too predictive PI” effect</td><td>[11][12]</td></tr>
+  <tr><td>Nested cross-validation with equal tuning budgets</td><td>Selection overfitting</td><td>[52]</td></tr>
+  <tr><td>Grouped cross-validation: leave a whole hydraulic family out (all trims and speeds), then leave a manufacturer out</td><td>Within-pump leakage, which is the 970-pump paper's likely weakness</td><td>[53][54]</td></tr>
+  <tr><td>At least 10 seeds; Wilcoxon tests on per-pump errors; corrected resampled t-test</td><td>Seed luck and inflated Type I error</td><td>[55]</td></tr>
+  <tr><td>Learning curves against the number of training families</td><td>Gains seen only at one data size</td><td>[10]</td></tr>
+  <tr><td>Calibrated physics baselines: MEI/HI with a tuned constant, PSAT/MEASUR, 1D with a refit correction, and the Narváez-style (q, n<sub>Q</sub>) shape model × a nameplate η<sub>BEP</sub></td><td>Strawman baselines</td><td>[1][45]</td></tr>
+  <tr><td>Strong tabular baselines: XGBoost, Gaussian process, TabPFN</td><td>“Any good model would do”</td><td>[39]</td></tr>
+  <tr><td>Errors split by region (part load, BEP, overload) and compared with the ISO 3B noise floor</td><td>Claiming accuracy below label noise</td><td>[8]</td></tr>
+  </tbody>
+ </table></div>
+ <p><b>Expert baseline protocol.</b></p>
+ <ul>
+  <li><b>Same information:</b> engineers get exactly the student's inputs.</li>
+  <li><b>Blinding:</b> they are blind to maker and model, and the scorer is blind to the source of each estimate.</li>
+  <li><b>Time-boxing:</b> each pump gets a fixed time budget (say 30 minutes), and the actual time is recorded.</li>
+  <li><b>Answers:</b> η at fixed Q/Q<sub>rated</sub> points (0.25 to 1.25), each with a 90 % interval.</li>
+  <li><b>Calibration:</b> 3–5 seed pumps with known curves, scored with Cooke's classical model [56].</li>
+  <li><b>Raters:</b> at least 3 engineers on a shared subset, with agreement reported as ICC(2,1) [57].</li>
+  <li><b>Comparison:</b> paired per-pump tests against the models, with the protocol pre-registered.</li>
+ </ul>
+ <p>Background: across 136 studies, mechanical prediction beats unaided experts by about 10 % on average [58]. Note too that two people in one project are not a panel; recruit at least one outside engineer if possible.</p>
+</div></section>
+
+<section class="band" id="pivots"><div class="wrap">
+ <h2>🔀 Pivots and venues if the head-curve teacher is weak</h2>
+ <p>Scores out of 5 for novelty, feasibility with the data you have, and venue fit [59].</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Framing</th><th>Nov.</th><th>Feas.</th><th>Fit</th><th>Note</th></tr></thead>
+  <tbody>
+  <tr><td>Conformal, pump-level prediction intervals on the physics-residual model</td><td>3</td><td>5</td><td>4</td><td>Add it regardless; it answers “how wrong for <i>my</i> pump?” [60]</td></tr>
+  <tr><td>Few-shot field calibration: nameplate plus 1–3 measured points</td><td>4</td><td>4</td><td>4</td><td>Simulated by revealing k points of held-out pumps; LUPI fits naturally (teacher sees the full curve)</td></tr>
+  <tr><td>Pump-level benchmark of physics vs ML</td><td>3</td><td>4</td><td>3</td><td>Release scripts and derived features, not Xylem's curves</td></tr>
+  <tr><td>“When does LUPI help?” across engineering datasets</td><td>4</td><td>4</td><td>4</td><td>Best ML-venue paper; correlate LUPI gain with PI informativeness</td></tr>
+  <tr><td>Shape-constrained curve output</td><td>3</td><td>4</td><td>3</td><td>A design choice, not the headline; neural operators are overkill at about 300 pumps</td></tr>
+  <tr><td>TabPFN or LLM regressors</td><td>2–3</td><td>5</td><td>3</td><td>A baseline, not a pivot</td></tr>
+  <tr><td>In-situ efficiency from SCADA/VFD data; wider turbomachinery; federated release</td><td>3–4</td><td>1–2</td><td>2–3</td><td>No data; future work only</td></tr>
+  </tbody>
+ </table></div>
+ <p><b>Secondary LUPI datasets</b> for the cross-dataset paper:</p>
+ <ul>
+  <li><b>Severson battery cycle life:</b> 124 cells, with later-cycle trajectories as PI. This is the closest analogue to “full curve as PI” [61].</li>
+  <li><b>NASA N-CMAPSS:</b> its hidden health parameters are clean PI [62].</li>
+  <li><b>Wind-farm SCADA (Penmanshiel, Hill of Towie):</b> met-mast or neighbouring-turbine data as PI for the power curve [63].</li>
+ </ul>
+ <p>These join the planned SARCOS, Parkinson's and PM2.5.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Venue</th><th>Deadline</th><th>Fit</th></tr></thead>
+  <tbody>
+  <tr><td>IJCNN 2027 (IEEE, Cape Town)</td><td>31 Jan 2027 [64]</td><td>Main paper or the cross-dataset LUPI paper</td></tr>
+  <tr><td>ICLR 2027 workshops</td><td>About 1 Feb 2027, non-archival [65]</td><td>Short version alongside IJCNN</td></tr>
+  <tr><td>IEEE CASE 2027 (Linz)</td><td>1 Mar 2027 [66]</td><td>Backup; industrial framing with few-shot and intervals</td></tr>
+  <tr><td>IEEE Access</td><td>Rolling; about 4 weeks to decision [67]</td><td>Safe journal for the benchmark, intervals and few-shot</td></tr>
+  <tr><td>Engineering Applications of AI</td><td>Rolling; impact factor 9.0 [68]</td><td>Best journal fit for the applied paper</td></tr>
+  <tr><td>TMLR</td><td>Rolling [69]</td><td>Home of Provodin; best for “when does LUPI help”</td></tr>
+  <tr><td>IEEE TNNLS, TII</td><td>Rolling</td><td><span class="flag">High bar; needs a real method contribution (not checked in detail)</span></td></tr>
+  <tr><td>AISTATS 2027, ICLR 2027 main</td><td>Closed</td><td>Next cycle: AISTATS 2028 (around Oct 2027)</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band" id="next"><div class="wrap">
+ <h2>✅ Recommendations and next steps</h2>
+ <ol>
+  <li><b>Reframe the claim</b> as the absolute η(Q) curve of an unseen pump, scored per pump in efficiency points, with leave-family-out and leave-maker-out splits. Also report R² on η/η<sub>BEP</sub>, so readers can compare directly with the 970-pump paper.</li>
+  <li><b>Fix the meaning of nameplate P</b> (motor rating recommended), and document it in <code>DATA_CARD.md</code>.</li>
+  <li><b>Labels:</b> take the shape from H/P and the level from the datasheet η<sub>BEP</sub>; flag the calculated trims; state the grade-3B noise floor.</li>
+  <li><b>Grow the data now, in this order:</b>
+   <ol type="a">
+    <li>TU Darmstadt 296 (browser download; check whether P is shaft or electrical).</li>
+    <li>solaR 124 (minutes).</li>
+    <li>DOE CCMS 27,800 rows as a nameplate-only prior for η<sub>BEP</sub> and n<sub>s</sub> coverage, with no curve labels.</li>
+    <li>Ask PUMP-FLO or Spaix for an academic data licence.</li>
+    <li>Emails to Luo (30 pumps with geometry), the Redawn authors (34 pumps) and Pérez-Sánchez (970 pumps).</li>
+   </ol></li>
+  <li><b>Use the engineers where they add the most:</b> run a blinded, time-boxed expert baseline on about 15–20 held-out pumps, and build the rule-based 1D reconstruction as code (features plus a physics baseline) instead of computing it by hand for every pump.</li>
+  <li><b>Replace the single head-curve teacher with a PI-strength sweep</b> (NPSHr, H<sub>0</sub> + Q<sub>BEP</sub>/Q<sub>rated</sub>, full H(Q), with P(Q) as an ablation). Add real geometry on the Chai and Luo subsets.</li>
+  <li><b>Pre-register the control table</b> above before running the LUPI variants, and compute the Bokov PI-value bound as a diagnostic.</li>
+  <li><b>Add conformal intervals and the few-shot setting</b> to the main paper. Together they are the fallback if the LUPI gain is zero, and they are useful even if it is not.</li>
+  <li><b>Target IJCNN on 31 Jan 2027</b>, with CASE on 1 Mar as backup and EAAI or IEEE Access for the journal version. Write the cross-dataset LUPI study for TMLR.</li>
+  <li><b>Release</b> code, extraction scripts and derived features only, unless Xylem gives written permission.</li>
+ </ol>
+</div></section>
+
+<section class="band" id="unsure"><div class="wrap">
+ <h2>⚠️ Uncertain or unverified</h2>
+ <ul>
+  <li><b>Narváez-Cuadro et al.:</b> the split level, the model family, the data source and any data release. Only the abstract is public.</li>
+  <li><b>TU Darmstadt:</b> whether P is shaft or electrical, and which manufacturer each row comes from. The ReadMe could not be fetched.</li>
+  <li><b>Why the H/P η is the highest of the three values:</b> my explanation is inference. Xylem's own explanation would settle it, so ask your friend for the Xylect file.</li>
+  <li><b>Gülich's η<sub>opt</sub>:</b> the exponent and stated scatter (needs the book via UVic), and the status of the EU 547/2012 revision.</li>
+  <li><b>ISO 9906 tolerance table:</b> taken from secondary sources, not the standard text.</li>
+  <li><b>Hand-reconstruction time per pump:</b> no source found.</li>
+  <li><b>Liu 2019 author list</b> (from snippets only) and the <b>Vadadkar 2026</b> DOI.</li>
+  <li><b>Manufacturer terms:</b> Wilo, Sulzer, Flowserve and Pentair were not checked.</li>
+  <li><b>Venues:</b> IJCNN page limits, the ICMLA 2027 deadline, and TNNLS/TII acceptance rates.</li>
+  <li><b>Coverage:</b> Google Scholar, Scopus and CNKI were not searched directly.</li>
+ </ul>
+</div></section>
+
+<section class="band" id="sources"><div class="wrap">
+ <h2>🔗 Sources</h2>
+ <ol class="src">
+  <li>Narváez-Cuadro, Coronado Hernández, Pérez Sánchez, Sánchez Romero, Ramos, ECWS-10 (2026). <a href="https://sciforum.net/paper/38148">sciforum.net/paper/38148</a></li>
+  <li>US DOE CCMS, Pumps – General Pumps. <a href="https://www.regulations.doe.gov/certification-data/CCMS-4-Pumps_-_General_Pumps.html">regulations.doe.gov</a></li>
+  <li>Müller et al., TUdatalib 3435, DOI 10.48328/tudatalib-833. <a href="https://tudatalib.ulb.tu-darmstadt.de/handle/tudatalib/3435">tudatalib</a></li>
+  <li>solaR <code>pumpCoef</code>. <a href="https://raw.githubusercontent.com/cran/solaR/master/data/pumpCoef.RData">CRAN mirror</a></li>
+  <li>Grundfos terms of use. <a href="https://www.grundfos.com/us/legal/terms-of-use">grundfos.com</a></li>
+  <li>KSB Etanorm/Etabloc curve booklet (ISO 9906 class 3B, no distribution). <a href="https://siurbliai.lt/wp-content/uploads/2020/10/ksb_etabloc_etanorm_curves.pdf">PDF copy</a></li>
+  <li>Xylem terms and conditions. <a href="https://www.xylem.com/en-us/support/terms-and-conditions/">xylem.com</a></li>
+  <li>ISO 9906 tolerance grades (secondary). <a href="https://ib-niklas.de/en/knowledge/pump-testing-iso-9906">ib-niklas.de</a>; <a href="https://standards.iteh.ai/catalog/standards/iso/5ad9ff83-c68f-4d87-9b38-f1d3ab3f845a/iso-9906-2012">ISO 9906:2012 excerpt</a></li>
+  <li>Xylem e-SV brochure, grade 3B. <a href="https://www.xylem.com/siteassets/brand/goulds-water-technology/resources/technical-brochure/g91012081_d_w06-2020_esv-goulds-60hz_en.pdf">xylem.com PDF</a></li>
+  <li>Provodin et al., “Rethinking Knowledge Transfer in LUPI”, TMLR 2025. <a href="https://openreview.net/forum?id=dg1tqNIWg3">OpenReview</a>; <a href="https://arxiv.org/abs/2408.14319">arXiv:2408.14319</a></li>
+  <li>Ortiz-Jimenez et al., ICML 2023. <a href="https://proceedings.mlr.press/v202/ortiz-jimenez23a.html">PMLR 202</a></li>
+  <li>Yang et al., privileged features distillation, NeurIPS 2022. <a href="https://papers.neurips.cc/paper_files/paper/2022/hash/aa31dc84098add7dd2ffdd20646f2043-Abstract-Conference.html">NeurIPS</a></li>
+  <li>Examples of non-curve pump data: <a href="https://zenodo.org/records/15301820">Zenodo 15301820</a>; <a href="https://data.mendeley.com/datasets/63gjxpn7s6">Mendeley 63gjxpn7s6</a></li>
+  <li>Müller et al. 2021, Optimization and Engineering 22:643–686. <a href="https://doi.org/10.1007/s11081-020-09553-4">doi:10.1007/s11081-020-09553-4</a></li>
+  <li>10 CFR 431 Subpart Y. <a href="https://www.ecfr.gov/current/title-10/part-431/subpart-Y">eCFR</a></li>
+  <li>HI Energy Rating search and glossary. <a href="https://er.pumps.org/ratings/search">er.pumps.org</a></li>
+  <li>Fontanella et al. 2020, Water 12:1175 (Redawn PAT database). <a href="https://www.mdpi.com/2073-4441/12/4/1175">MDPI</a></li>
+  <li>Project file <code>lit_review/geometry_sources.md</code> (Chai 2025, Luo 2022, Huang 2020, Yu 2024, with DOIs).</li>
+  <li>Ebara and Pedrollo catalogues, grade 3B. <a href="https://ebara.cz/storage/downloads/bmhc4HvM8LXWWXCDirmFDlkAfz6cONn5AAgofyGz.pdf">Ebara</a>; <a href="https://www.pedrollo.com/wp-content/uploads/2024/04/F_EN_50Hz.pdf">Pedrollo</a></li>
+  <li>KSB VDI 3805 datasets. <a href="https://www.ksb.com/de-de/tools/digitale-produktdaten/vdi-datensaetze">ksb.com</a>; <a href="https://vdi3805-bim.de/">vdi3805-bim.de</a></li>
+  <li>PUMP-FLO Premium (AIChE). <a href="https://www.aiche.org/product/pump-flo-premium">aiche.org</a></li>
+  <li>Spaix / VSX. <a href="https://www.vsx.net/en/">vsx.net</a></li>
+  <li>Research notes for this review (per-row PI sources): <code>reports/research_notes_2026-12-06/</code></li>
+  <li>Henshaw, “The impact of area ratio”, Pumps &amp; Systems 2011. <a href="https://www.pumpsandsystems.com/article/impact-area-ratio/">pumpsandsystems.com</a></li>
+  <li>Pérez-Sánchez et al. 2020, Water 12:468. <a href="https://doi.org/10.3390/w12020468">doi:10.3390/w12020468</a></li>
+  <li>Macías Ávila et al. 2021, Water 13:1880. <a href="https://doi.org/10.3390/w13141880">doi:10.3390/w13141880</a></li>
+  <li>HI, attainable efficiency guide (HI 20.3-2020). <a href="https://www.pumps.org/2023/08/08/a-guide-for-pump-efficiency-prediction-attainable-efficiency-in-rotodynamic-pumps/">pumps.org</a></li>
+  <li>Europump, European Guide to Pump Efficiency (2003). <a href="https://www.europump.net/files/Publications/Guides/EU_pumpguide_final.pdf">europump.net PDF</a></li>
+  <li>EU 547/2012, Annex III. <a href="https://eur-lex.europa.eu/eli/reg/2012/547">EUR-Lex</a>; revision: <a href="https://data.consilium.europa.eu/doc/document/ST-8225-2025-ADD-1/en/pdf">Council doc</a></li>
+  <li>Khan, MASc thesis, Univ. of Waterloo (quotes Gülich η<sub>opt</sub>). <a href="https://uwspace.uwaterloo.ca/bitstreams/7161520f-f4c1-447f-ada0-9ed55de6974b/download">UWSpace</a></li>
+  <li>KSB pump lexicon, characteristic curve. <a href="https://www.ksb.com/en-global/centrifugal-pump-lexicon/article/characteristic-curve-1117926">ksb.com</a></li>
+  <li>Ke et al. 2025, Processes 13:1682. <a href="https://doi.org/10.3390/pr13061682">doi:10.3390/pr13061682</a></li>
+  <li>Liu et al. 2022, Sensors (affinity law + GPR). <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9185542/">PMC9185542</a></li>
+  <li>Akiev et al. 2026. <a href="https://arxiv.org/abs/2603.11317">arXiv:2603.11317</a></li>
+  <li>Bokov et al. 2026. <a href="https://arxiv.org/abs/2609.12891">arXiv:2609.12891</a></li>
+  <li>Milanesio et al. 2026. <a href="https://arxiv.org/abs/2609.29774">arXiv:2609.29774</a></li>
+  <li>Ding &amp; Akoglu 2026. <a href="https://arxiv.org/abs/2605.07799">arXiv:2605.07799</a></li>
+  <li>Yan et al. 2023, Frontiers in AI. <a href="https://doi.org/10.3389/frai.2023.1260583">doi:10.3389/frai.2023.1260583</a></li>
+  <li>Hollmann et al. 2025, Nature 637 (TabPFN). <a href="https://doi.org/10.1038/s41586-024-08328-6">doi:10.1038/s41586-024-08328-6</a></li>
+  <li>Gülich, Centrifugal Pumps, 4th ed., ch. 7. <a href="https://doi.org/10.1007/978-3-030-14788-4_7">doi:10.1007/978-3-030-14788-4_7</a></li>
+  <li>Lobanoff &amp; Ross, Centrifugal Pumps: Design and Application. <a href="https://shop.elsevier.com/books/centrifugal-pumps/lobanoff/978-0-08-050085-0">Elsevier</a></li>
+  <li>CFturbo tutorial (design-point start). <a href="https://www.scribd.com/document/393479336/52687-pdf">Scribd</a></li>
+  <li>Ansys Vista CPD documentation. <a href="https://ansyshelp.ansys.com/public/views/secured/corp/v261/en/wb_bm/bm_vista_cpd.html">ansyshelp</a></li>
+  <li>Hassan et al. 2024, Scientific Reports 14:13014. <a href="https://doi.org/10.1038/s41598-024-62808-3">doi:10.1038/s41598-024-62808-3</a></li>
+  <li>Fatsis et al. 2008, Applied Engineering in Agriculture 24(2):153–157. <a href="https://www.slideshare.net/slideshow/a-practical-method-to-predict-performance-curves-of-centrifugal-water-pumps/250203631">copy</a></li>
+  <li>Liu et al. 2019, Energy 172:712–732 (author list from snippets). <a href="https://doi.org/10.1016/j.energy.2019.01.162">doi:10.1016/j.energy.2019.01.162</a></li>
+  <li>Xue et al. 2022, Applied Sciences 12:7435. <a href="https://doi.org/10.3390/app12157435">doi:10.3390/app12157435</a></li>
+  <li>Serra-Toro et al. 2014, Pattern Recognition Letters. <a href="https://doi.org/10.1016/j.patrec.2014.01.013">doi:10.1016/j.patrec.2014.01.013</a></li>
+  <li>Mobahi, Farajtabar &amp; Bartlett, NeurIPS 2020. <a href="https://arxiv.org/abs/2002.05715">arXiv:2002.05715</a></li>
+  <li>Furlanello et al., Born-Again Networks, ICML 2018. <a href="https://proceedings.mlr.press/v80/furlanello18a.html">PMLR 80</a></li>
+  <li>Stanton et al., NeurIPS 2021. <a href="https://arxiv.org/abs/2106.05945">arXiv:2106.05945</a></li>
+  <li>Cawley &amp; Talbot 2010, JMLR 11. <a href="https://www.jmlr.org/papers/v11/cawley10a.html">jmlr.org</a></li>
+  <li>Roberts et al. 2017, Ecography 40:913. <a href="https://doi.org/10.1111/ecog.02881">doi:10.1111/ecog.02881</a></li>
+  <li>Meredig et al. 2018, MSDE 3:819; Kapoor &amp; Narayanan 2023, Patterns. <a href="https://doi.org/10.1039/C8ME00012C">doi:10.1039/C8ME00012C</a>; <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10499856/">PMC10499856</a></li>
+  <li>Demšar 2006, JMLR 7; Bouthillier et al., MLSys 2021. <a href="https://www.jmlr.org/papers/v7/demsar06a.html">jmlr.org</a>; <a href="https://arxiv.org/abs/2103.03098">arXiv:2103.03098</a></li>
+  <li>Colson &amp; Cooke 2018, Rev. Environ. Econ. Policy 12:113. <a href="https://doi.org/10.1093/reep/rex022">doi:10.1093/reep/rex022</a></li>
+  <li>Koo &amp; Li 2016, J. Chiropractic Medicine 15:155. <a href="https://doi.org/10.1016/j.jcm.2016.02.012">doi:10.1016/j.jcm.2016.02.012</a></li>
+  <li>Grove et al. 2000, Psychological Assessment 12:19. <a href="https://doi.org/10.1037/1040-3590.12.1.19">doi:10.1037/1040-3590.12.1.19</a></li>
+  <li>Pivot scoring is the review's own judgement, based on the sources in this list.</li>
+  <li>Diquigiovanni et al. 2022, JMVA (conformal bands for functional data). <a href="https://www.sciencedirect.com/science/article/pii/S0047259X21001573">ScienceDirect</a></li>
+  <li>Severson et al. battery data. <a href="https://github.com/rdbraatz/data-driven-prediction-of-battery-cycle-life-before-capacity-degradation">GitHub</a>; <a href="https://data.matr.io/1/">data.matr.io</a></li>
+  <li>NASA C-MAPSS / N-CMAPSS. <a href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data">data.nasa.gov</a></li>
+  <li>Wind-farm SCADA (Penmanshiel, Hill of Towie). <a href="https://windlab.hlrs.de/dataset/zenodo-16807304">windlab</a></li>
+  <li>IJCNN 2027 call for papers. <a href="https://ijcnn.org/2027/authors/call-for-papers">ijcnn.org</a></li>
+  <li>ICLR 2027 call for workshops. <a href="https://iclr.cc/Conferences/2027/CallForWorkshops">iclr.cc</a></li>
+  <li>IEEE CASE 2027. <a href="https://www.ieee-ras.org/event/2027-ieee-23rd-international-conference-on-automation-science-and-engineering-case-71151/">ieee-ras.org</a></li>
+  <li>IEEE Access rapid review. <a href="https://ieeeaccess.ieee.org/about/rapid-peer-review/">ieeeaccess.ieee.org</a></li>
+  <li>Engineering Applications of AI journal page. <a href="https://www.sciencedirect.com/journal/engineering-applications-of-artificial-intelligence">ScienceDirect</a></li>
+  <li>TMLR. <a href="https://jmlr.org/tmlr/">jmlr.org/tmlr</a></li>
+ </ol>
+</div></section>
+
+</body>
+</html>

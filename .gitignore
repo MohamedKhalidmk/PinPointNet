@@ -1,0 +1,19 @@
+# environment and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/
+
+# large, regenerable intermediate files (rebuild with src/extract_*.py)
+data/interim/lowara_points*.csv
+data/interim/hsc3_points.csv
+data/interim/xylem_1710_vector_points.csv
+
+# manufacturer brochures: not redistributed; URLs and SHA-256 are in data/DATA_CARD.md and data/raw/*/SHA256SUMS
+data/raw/**/*.pdf
+data/raw/solar_pumpcoef/*.RData
+
+# unrelated project notes
+GRAFT_Flotilla_process_report_*.md
+README_preview.html
