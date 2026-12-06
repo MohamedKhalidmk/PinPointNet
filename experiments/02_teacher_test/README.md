@@ -45,9 +45,11 @@ Caveats: this run predates the stratified test split (it uses 5-fold grouped CV 
 
 **Changes from run-01**
 - Split: the stratified test split from `src/eval/splits.py`. Whole designs are held out per series, stratified by speed and size; every test speed is also in training, and each series' smallest and largest designs stay in training. Each of the 10 seeds is a different test set. Tuning is grouped 5-fold inside the development designs.
-- Student: shut-off head added as H_shutoff / H_rated, plus a missing flag. It is missing for 99 % of e-SH, 69 % of e-LNE and 47 % of e-NSC curves, so the flag partly identifies the series. Gaps are filled with the training median.
-- Head curve: five numbers instead of 15 raw points: a quadratic fit c0 + c1 x + c2 x² of H/H_rated over x = Q/Q_rated, plus slope (c1 + 2c2) and curvature (2c2) at the rated point. The last two are linear combinations of the first three; they are kept because asked for.
+- Student: shut-off head added as H_shutoff / H_rated. It is read from every head curve at zero flow (`src/extract/read_shutoff.py`, DATA_CARD section 12), so no curve lacks it and there is no missing flag.
+- Main teacher (THD): the full head curve (H/H_rated at the 15 grid points) plus impeller diameter. Grid points beyond the drawn curve (2 %) are filled with the training median of that point.
+- Extra comparison (TH5, THD5): the head curve as five numbers: a quadratic fit c0 + c1 x + c2 x² of H/H_rated over x = Q/Q_rated, plus slope (c1 + 2c2) and curvature (2c2) at the rated point.
 - Ridge: inputs are standardised again after the quadratic expansion.
+- The rule is applied to THD; THD5 is reported alongside for comparison.
 
 **Unchanged:** the three models, their tuning grids, the datasets (full and without e-XC), and the decision rule.
 
