@@ -54,7 +54,7 @@ Every test has a README (Question · Setup · Result · Decision). Old runs are 
 | Test | Question | Result | Decision |
 |---|---|---|---|
 | 01 | Is the student's input split fair? | no input gives the answer away | split approved |
-| 02 | Does a teacher beat a no-teacher twin? | running | – |
+| 02 | Does a teacher beat a no-teacher twin? | run-01: not clearly better (head curve as 15 raw points overfit); run-02 ready in `notebooks/03_teacher_test.ipynb` | – |
 | 03 | How do plain baselines do from the nameplate? | linear/ridge 3.3 pts on test (3.4 ± 0.2 over 10 splits), physics (EU 547/2012) 4.2 | simple models done; decision pending |
 
 ## 🗺️ Status

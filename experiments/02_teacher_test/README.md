@@ -36,3 +36,19 @@ Mean training curve (no inputs): 6.66 full, 8.08 without e-XC.
 Caveats: this run predates the stratified test split (it uses 5-fold grouped CV over all designs). The head curve entered as 15 raw points.
 
 **Decision.** Pending (mk). Teacher not clearly better as run; LUPI gain is not to be quoted.
+
+---
+
+## run-02 (built 2026-12-06, not yet run)
+
+**Notebook.** `notebooks/03_teacher_test.ipynb` (HTAN style). Every setting is in the config cell (defaults in `configs/teacher_test.py`), each step is in its own cell, and inputs, splits, per-pump errors and the decision table are shown along the way. Code: `src/models/teacher.py`.
+
+**Changes from run-01**
+- Split: the stratified test split from `src/eval/splits.py`. Whole designs are held out per series, stratified by speed and size; every test speed is also in training, and each series' smallest and largest designs stay in training. Each of the 10 seeds is a different test set. Tuning is grouped 5-fold inside the development designs.
+- Student: shut-off head added as H_shutoff / H_rated, plus a missing flag. It is missing for 99 % of e-SH, 69 % of e-LNE and 47 % of e-NSC curves, so the flag partly identifies the series. Gaps are filled with the training median.
+- Head curve: five numbers instead of 15 raw points: a quadratic fit c0 + c1 x + c2 x² of H/H_rated over x = Q/Q_rated, plus slope (c1 + 2c2) and curvature (2c2) at the rated point. The last two are linear combinations of the first three; they are kept because asked for.
+- Ridge: inputs are standardised again after the quadratic expansion.
+
+**Unchanged:** the three models, their tuning grids, the datasets (full and without e-XC), and the decision rule.
+
+**Result.** Pending (mk runs the notebook).
