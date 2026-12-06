@@ -45,6 +45,10 @@ Four ways to use the teacher are compared: **multi-task** (predict both curves),
 | **Physics reference** | Commission Regulation (EU) No 547/2012, Annex III minimum-efficiency polynomial ([EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0547)); also Gülich, *Centrifugal Pumps*, 4th ed. (Springer 2020), Table 3.9 p. 163, Eqs. T3.9.1/T3.9.4, with n_q from Table 3.4 p. 154 (`physics_gulich`) |
 | **Noise floor** | About 1.5 efficiency points between printed and head-over-power efficiency (90th percentile 0.8–1.5 per series); ISO 9906 grade 3B itself allows up to −7 % of efficiency |
 
+<p align="center"><img src="assets/physics_coverage.png" width="88%" alt="Share of curves inside each physics formula's scope: Gülich 83%, EU 547/2012 by speed 65%, by pump type 35%"></p>
+
+The physics formulas only cover part of the data. Gülich is valid for 83% of curves. The EU formula covers 65% by speed (1450 and 2900 rpm only) and 35% by pump type (end-suction and in-line only, so not e-XC or HSC3). Outside its scope, a formula is extrapolated, so physics results are compared with that in mind.
+
 `data/processed/` holds digitized Xylem curves. **Remove it before this repo is made public.** Brochures are not included; their links and checksums are in `data/raw/SOURCES.md`.
 
 ## 🧪 Experiments
