@@ -261,3 +261,12 @@ The ISO grade is recorded per curve (`iso_grade`).
 - e-XC is 56 % of all curves, all double-suction split case at grade 2B, which shifts the population toward large pumps. Report results with and without e-XC.
 - All series are one manufacturer group, so leave-manufacturer-out is still not possible.
 - Union of duplicate pairs is transitive, so a design can be merged through a chain of ≤ 3 % pairs.
+
+## 12. Shut-off head (2026-12-06)
+
+Shut-off head is read from every kept head curve at zero flow (`src/extract/read_shutoff.py`; column `H_shutoff_m`, source in `H_shutoff_source`).
+- **curve:** the extracted curve already reaches Q ≤ 2 % of its maximum flow, so the value is read there. This covers all 1710, HSC3 and nearly all e-XC curves, plus 134 e-NSC, 32 e-LNE and 1 e-SH curve.
+- **traced:** the main extractor missed the dashed low-flow part of many e-SH, e-NSC and e-LNE curves (the charts draw it to Q = 0). It is traced from the curve's left end along the drawn dashes to Q = 0. Traced: e-NSC 120, e-LNE 70, e-SH 87, e-XC 10.
+- **traced (wide):** one e-SH curve (40-160/05), traced with a wider tolerance. It reads 9.23 m, matching the chart.
+- **Validation:** on 1,522 curves whose zero-flow head is known, the trace was started from 40 % of maximum flow and compared with that value. Absolute error: median 0.05 %, 95th percentile 0.34 %, max 3.3 % (`data/qc/shutoff_check.csv`).
+- **Coverage:** every kept curve now has a shut-off head; no missing flag is needed. Shut-off/BEP head ratio: 1710 1.14, e-NSC 1.21, e-LNE 1.22, e-SH 1.29, e-XC 1.28, HSC3 1.30 (medians).

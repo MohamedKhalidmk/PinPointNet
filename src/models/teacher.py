@@ -4,17 +4,20 @@ Every setting comes from the cfg dict (configs/teacher_test.py, shown and editab
 Each function is one step of the notebook, so its output can be inspected before the next step runs.
 
 Inputs
-  Student S : ln Q_rated, ln H_rated, ln n, ln P_motor, H_shutoff / H_rated (+ missing flag: shut-off head is not
-              recorded for every curve; the median of the training rows fills the gap).
-  Teacher   : student + head curve as five numbers and/or impeller diameter.
-              Head curve: least-squares quadratic h(x) = c0 + c1 x + c2 x^2 of h = H/H_rated over the drawn grid points,
-              x = Q/Q_rated (0.40-1.10); plus slope h'(1) = c1 + 2 c2 and curvature h''(1) = 2 c2 at the rated point.
+  Student S : ln Q_rated, ln H_rated, ln n, ln P_motor, H_shutoff / H_rated. Shut-off head is read from every head
+              curve at zero flow (src/extract/read_shutoff.py); no curve lacks it.
+  Teacher   : student + the head curve and/or impeller diameter.
+              Head curve (main): the full curve, h = H/H_rated at the 15 grid points x = Q/Q_rated = 0.40-1.10.
+              Head curve (extra comparison, "5"): least-squares quadratic h(x) = c0 + c1 x + c2 x^2 over the drawn grid
+              points, plus slope h'(1) = c1 + 2 c2 and curvature h''(1) = 2 c2 at the rated point.
               Diameter: ln D (+ missing flag; e-NSC/e-LNE tables do not cover every model).
-  Feature sets: S, TH (+ head curve), TD (+ diameter), THD (+ both, the main teacher).
+  Feature sets: S; TH (+ full head curve), TD (+ diameter), THD (+ both: the main teacher);
+                TH5, THD5 (the same with the five-number head curve: extra comparison).
+  Grid points beyond the drawn curve are filled with the training median of that point.
 Splits: src/eval/splits.py. Per seed, a fixed test set of whole designs (stratified by speed and size within each
   series, every test speed also in training); tuning by grouped K-fold over the remaining designs. Seeds change the
   test set.
-Rule (fixed before run-01, unchanged): the teacher clearly beats the student if, for the best model, THD error is at
+Rule (fixed before run-01, unchanged; applied to THD, the main teacher): the teacher clearly beats the student if, for the best model, THD error is at
   least 10 % and 0.3 points below S, Wilcoxon signed-rank p < 0.01 across held-out designs (errors averaged over the
   seeds in which each design was tested), and THD is better in at least 9 of 10 seeds.
 """
@@ -56,9 +59,10 @@ def inputs(T, cfg):
     X = pd.DataFrame(index=T.index)
     X["lnQ"], X["lnH"], X["lnn"], X["lnP"] = np.log(T.Q_rated), np.log(T.H_rated), np.log(T.rpm), np.log(T.P_motor)
     X["shutoff_ratio"] = T.H_shutoff / T.H_rated
-    X["shutoff_missing"] = T.H_shutoff.isna().astype(float)
+    for c in cfg["HEAD_CURVE_FULL"]:
+        X[c] = T[c]
     hc = head_curve_fit(T, cfg)
-    for c in cfg["HEAD_CURVE_FEATURES"]:
+    for c in cfg["HEAD_CURVE_COMPACT"]:
         X[c] = hc[c]
     X["lnD"] = np.log(T.D_mm)
     X["D_missing"] = T.D_mm.isna().astype(float)
@@ -66,9 +70,9 @@ def inputs(T, cfg):
 
 
 def feature_columns(cfg):
-    S = list(cfg["STUDENT_FEATURES"])
-    return {"S": S, "TH": S + list(cfg["HEAD_CURVE_FEATURES"]), "TD": S + ["lnD", "D_missing"],
-            "THD": S + list(cfg["HEAD_CURVE_FEATURES"]) + ["lnD", "D_missing"]}
+    S, F, C, D = list(cfg["STUDENT_FEATURES"]), list(cfg["HEAD_CURVE_FULL"]), list(cfg["HEAD_CURVE_COMPACT"]), ["lnD", "D_missing"]
+    return {"S": S, "TH": S + F, "TD": S + D, "THD": S + F + D,     # main: full head curve
+            "TH5": S + C, "THD5": S + C + D}                         # extra comparison: five-number head curve
 
 
 def fill(Xtr, Xte):
@@ -127,7 +131,9 @@ def run_seed(T, X, cfg, dataset, seed, model):
     dev, te = S[~S.design_group.isin(test)].index, S[S.design_group.isin(test)].index
     Y = data.targets(T, c)
     out = []
-    for fs, cols in feature_columns(cfg).items():
+    sets = feature_columns(cfg)
+    for fs in cfg.get("FEATURE_SETS", list(sets)):
+        cols = sets[fs]
         hp, scores = tune(model, X.loc[dev, cols], Y[dev], T.design_group[dev].to_numpy(), c, seed)
         Xa, Xb = fill(X.loc[dev, cols], X.loc[te, cols])
         P = fit_predict(model, hp, seed, Xa, Y[dev], Xb)
@@ -156,7 +162,7 @@ def decide(E, cfg):
     for (d, m), g in E.groupby(["dataset", "model"]):
         seed = g.groupby(["fset", "seed"]).err.mean().unstack(0)
         per = g.groupby(["fset", "design_group"]).err.mean().unstack(0)
-        for t in ("TH", "TD", "THD"):
+        for t in [f for f in seed.columns if f != "S"]:
             x = per[["S", t]].dropna()
             gain = seed["S"].mean() - seed[t].mean()
             rows.append(dict(dataset=d, model=m, teacher=t, student_err=seed["S"].mean(), teacher_err=seed[t].mean(),

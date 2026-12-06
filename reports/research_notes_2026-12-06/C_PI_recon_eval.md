@@ -6,7 +6,7 @@ Evidence tags follow the project convention:
 - **[FT]**: full text or full page read this session.
 - **[Abs]**: abstract, publisher metadata or index record read this session.
 - **[Sec]**: claim seen only in a search snippet or a third-party summary.
-- **[Reason]**: my own engineering or ML argument; no source.
+- **[Reason]**: engineering or ML argument; no source.
 - **UNVERIFIED**: no live source found.
 
 ---

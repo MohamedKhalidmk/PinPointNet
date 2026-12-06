@@ -88,9 +88,9 @@ Running log: what was done, what's next, open questions. Newest entries at the t
 
 0c. **Publishing the extracted 1710 curves.** Xylem's terms forbid public redistribution of their material. Should we release only code and derived features, or ask Xylem for permission?
 
-1. **PDF copies.** Do you want PDF copies of the six papers? If so, save them from the UVic links yourself, or dismiss any Save dialog left open in Chrome and I'll try again.
+1. **PDF copies.** Do you want PDF copies of the six papers? If so, save them from the UVic links yourself, or dismiss any Save dialog left open in Chrome before retrying.
 2. **Chai 2025 Table A.1.** Use it as a small geometry-privileged side dataset? It has 63 real pumps but no rpm, and gives design-point values only.
-3. **CFD as privileged information.** Is simulated data acceptable as *privileged information* (training-time only), as Tang 2026 does? BRIEF §1 forbids CFD as training data. My default is no.
+3. **CFD as privileged information.** Is simulated data acceptable as *privileged information* (training-time only), as Tang 2026 does? BRIEF §1 forbids CFD as training data. Default: no.
 
 ## 2026-12-06 · Stage 3 plan addition (mk)
 Add a fourth LUPI variant adapted from π-Distill (ICML 2026, arXiv 2602.04942): one shared network trained jointly as a teacher when the head curve and diameter are given, and as a student when they're masked out, with the student also matching the teacher's predictions. Run it first with linear models, then small MLPs, under the same controls as the other three variants.

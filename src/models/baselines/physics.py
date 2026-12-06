@@ -31,9 +31,9 @@ Nearest pump ("neighbour"): the training curve nearest in (ln n_s, ln Q, ln n) c
 
 Guelich correlation (model "physics_gulich"), copied from the book on 2026-12-06:
   J.F. Guelich, Centrifugal Pumps, 4th ed., Springer, 2020, doi:10.1007/978-3-030-14788-4.
-  Chapter 3 "Pump Hydraulics and Physical Concepts" (pp. 81-167), Sect. 3.12 compendium, Table 3.9 "Statistical
-  efficiency data and efficiency scaling" (overall efficiency); n_q from Table 3.4, Eq. (T3.4.15).
-  PAGE NUMBER OF TABLE 3.9: not shown in the online (HTML) edition; to fill in from the print/PDF.
+  Chapter 3 "Pump Hydraulics and Physical Concepts", Sect. 3.12 compendium: Table 3.9 "Statistical efficiency data and
+  efficiency scaling", p. 163 (overall efficiency); n_q from Table 3.4, Eq. (T3.4.15), p. 154; f_q from the list of
+  symbols, p. xv ("impeller eyes per impeller: single-entry f_q = 1; double-entry f_q = 2").
       m = 0.1 a (Qref/Q)^0.15 (45/n_q)^0.06,   a = 1 for Q <= 1 m3/s, a = 0.5 for Q > 1 m3/s
       Qref = 1 m3/s; valid for Q >= 0.005 m3/s
       (T3.9.1) radial, single-stage, n_q <= 100:
@@ -42,7 +42,7 @@ Guelich correlation (model "physics_gulich"), copied from the book on 2026-12-06
           eta_opt = 1 - 0.095 (Qref/Q)^m - 0.35 [0.35 - log(n_q/17.7)]^2 (Qref/Q)^0.05
       (T3.4.15) n_q = n sqrt(Q_opt / f_q) / H_opt^0.75   [n in rpm, Q in m3/s, H in m]; f_q = 1 single entry, 2 double
       (T3.9.10) uncertainty of eta: +/- 0.2 (1 - eta_opt)
-  log is taken as base 10 (to confirm against the book's symbol list). In n_q the flow is per impeller entry
+  log: the book's list of symbols (pp. xiii-xxi) does not define it; taken as base 10 (not confirmed by the book). In n_q the flow is per impeller entry
   (Q/f_q, T3.4.15); in T3.9.1 and T3.9.4 Q is the pump flow. Used here: T3.9.4 for e-XC and HSC3 (double entry), T3.9.1 otherwise; the rated
   point stands in for the best-efficiency point; the level is multiplied by the mean training shape (the book gives no
   curve shape). Points outside the stated n_q or Q range are counted by `scope()`.

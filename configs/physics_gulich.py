@@ -1,5 +1,5 @@
-"""Physics: Guelich, Centrifugal Pumps, 4th ed. (2020), Table 3.9, Eqs. (T3.9.1) single-entry and (T3.9.4) double-entry,
-n_q from Eq. (T3.4.15); times the mean normalised training shape. Page of Table 3.9 still to fill in from print/PDF."""
+"""Physics: Guelich, Centrifugal Pumps, 4th ed. (2020), Table 3.9 (p. 163), Eqs. (T3.9.1) single-entry and (T3.9.4)
+double-entry; n_q from Table 3.4, Eq. (T3.4.15) (p. 154); times the mean normalised training shape."""
 import copy
 
 from configs.base_config import BASE

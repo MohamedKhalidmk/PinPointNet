@@ -3,7 +3,6 @@
 __pycache__/
 *.pyc
 .DS_Store
-.claude/
 
 # large, regenerable intermediate files (rebuild with src/extract_*.py)
 data/interim/lowara_points*.csv

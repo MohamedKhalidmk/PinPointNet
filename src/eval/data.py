@@ -12,9 +12,20 @@ import tasks  # noqa: E402
 SERIES = ["1710", "eXC", "eNSC", "eSH", "eLNE", "HSC3"]
 
 
+def _data_tag():
+    """Short fingerprint of the processed data, so a cached task table is rebuilt when the data changes."""
+    import hashlib
+    h = hashlib.md5()
+    for name in ("family_pumps.csv", "family_curves.csv"):
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data/processed", name), "rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+    return h.hexdigest()[:8]
+
+
 def task_table(cfg):
     os.makedirs(cfg["SAVES_ROOT"], exist_ok=True)
-    f = os.path.join(cfg["SAVES_ROOT"], f"task_table_seed{cfg['TASK_SEED']}.csv")
+    f = os.path.join(cfg["SAVES_ROOT"], f"task_table_seed{cfg['TASK_SEED']}_{_data_tag()}.csv")
     if not os.path.exists(f):
         tasks.build(seed=cfg["TASK_SEED"]).to_csv(f, index=False)
     return read(f)

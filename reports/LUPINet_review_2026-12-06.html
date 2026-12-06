@@ -118,7 +118,7 @@ html{scroll-padding-top:72px}
   <tr><td>Aggregators: PUMP-FLO, Spaix</td><td>PUMP-FLO: over 80 makers and 135,000 curves; Spaix: over 100 makers [21][22]</td><td>Manufacturers' digital curves</td><td>Commercial</td><td>The only realistic route to a large licensed set: ask for an academic data licence</td></tr>
   </tbody>
  </table></div>
- <p><b>Ground-truth recommendation for efficiency.</b> Use the manufacturer's numerically generated value as the label: the Xylem Solver/Xylect datasheet (89.15 % for the check pump). It is the value the maker quotes and stands behind. The printed iso-efficiency lines (88.29 %) are contours interpolated across trims, a third of which are calculated, and the true peak lies inside the innermost line, so they read low. The H/P-derived value (91.3 %) is the odd one out. Your vector extraction was validated to within 0.08 kW of the datasheet, so digitising error does not explain it. The likely cause is an inconsistency between Xylem's own drawn H and P curves (<span class="flag">my inference</span>).</p>
+ <p><b>Ground-truth recommendation for efficiency.</b> Use the manufacturer's numerically generated value as the label: the Xylem Solver/Xylect datasheet (89.15 % for the check pump). It is the value the maker quotes and stands behind. The printed iso-efficiency lines (88.29 %) are contours interpolated across trims, a third of which are calculated, and the true peak lies inside the innermost line, so they read low. The H/P-derived value (91.3 %) is the odd one out. Your vector extraction was validated to within 0.08 kW of the datasheet, so digitising error does not explain it. The likely cause is an inconsistency between Xylem's own drawn H and P curves (<span class="flag">inference</span>).</p>
  <p>A practical scheme: take the curve <i>shape</i> from H/P, then shift it so that η<sub>BEP</sub> matches the datasheet on every size where a datasheet exists. Fit one global offset to use where none exists. Flag or down-weight the calculated trim curves. State the label noise floor in the paper.</p>
 </div></section>
 
@@ -310,7 +310,7 @@ html{scroll-padding-top:72px}
  <ul>
   <li><b>Narváez-Cuadro et al.:</b> the split level, the model family, the data source and any data release. Only the abstract is public.</li>
   <li><b>TU Darmstadt:</b> whether P is shaft or electrical, and which manufacturer each row comes from. The ReadMe could not be fetched.</li>
-  <li><b>Why the H/P η is the highest of the three values:</b> my explanation is inference. Xylem's own explanation would settle it, so ask your friend for the Xylect file.</li>
+  <li><b>Why the H/P η is the highest of the three values:</b> the explanation above is inference. Xylem's own explanation would settle it, so ask your friend for the Xylect file.</li>
   <li><b>Gülich's η<sub>opt</sub>:</b> the exponent and stated scatter (needs the book via UVic), and the status of the EU 547/2012 revision.</li>
   <li><b>ISO 9906 tolerance table:</b> taken from secondary sources, not the standard text.</li>
   <li><b>Hand-reconstruction time per pump:</b> no source found.</li>
