@@ -42,7 +42,7 @@ Four ways to use the teacher are compared: **multi-task** (predict both curves),
 | **Curves** | 1,864 from 258 unique pump designs |
 | **Series** | Goulds 1710, Lowara e-XC, e-NSC, e-SH, e-LNE, B&G HSC3 |
 | **Labels** | Printed best efficiency sets the level, head over power sets the shape |
-| **Physics reference** | Commission Regulation (EU) No 547/2012, Annex III minimum-efficiency polynomial ([EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0547)); Gülich's correlation is not used (to verify from the book) |
+| **Physics reference** | Commission Regulation (EU) No 547/2012, Annex III minimum-efficiency polynomial ([EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0547)); also Gülich, *Centrifugal Pumps*, 4th ed. (Springer 2020), Table 3.9, Eqs. T3.9.1/T3.9.4 (`physics_gulich`; page of Table 3.9 to fill in) |
 | **Noise floor** | About 1.5 efficiency points between printed and head-over-power efficiency (90th percentile 0.8–1.5 per series); ISO 9906 grade 3B itself allows up to −7 % of efficiency |
 
 `data/processed/` holds digitized Xylem curves. **Remove it before this repo is made public.** Brochures are not included; their links and checksums are in `data/raw/SOURCES.md`.

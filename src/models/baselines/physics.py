@@ -29,7 +29,23 @@ Level:
 Nearest pump ("neighbour"): the training curve nearest in (ln n_s, ln Q, ln n) carried over unchanged in Q/Q_rated
 (affinity similarity). The Moody size step-up used before was written from memory and is removed.
 
-Not used: J.F. Guelich, Centrifugal Pumps (3rd ed., 2014), eta_opt(n_q, Q) correlation -- TO VERIFY FROM THE BOOK.
+Guelich correlation (model "physics_gulich"), copied from the book on 2026-12-06:
+  J.F. Guelich, Centrifugal Pumps, 4th ed., Springer, 2020, doi:10.1007/978-3-030-14788-4.
+  Chapter 3 "Pump Hydraulics and Physical Concepts" (pp. 81-167), Sect. 3.12 compendium, Table 3.9 "Statistical
+  efficiency data and efficiency scaling" (overall efficiency); n_q from Table 3.4, Eq. (T3.4.15).
+  PAGE NUMBER OF TABLE 3.9: not shown in the online (HTML) edition; to fill in from the print/PDF.
+      m = 0.1 a (Qref/Q)^0.15 (45/n_q)^0.06,   a = 1 for Q <= 1 m3/s, a = 0.5 for Q > 1 m3/s
+      Qref = 1 m3/s; valid for Q >= 0.005 m3/s
+      (T3.9.1) radial, single-stage, n_q <= 100:
+          eta_opt = 1 - 0.095 (Qref/Q)^m - 0.3  [0.35 - log(n_q/23)]^2   (Qref/Q)^0.05
+      (T3.9.4) double-entry impellers, n_q <= 50:
+          eta_opt = 1 - 0.095 (Qref/Q)^m - 0.35 [0.35 - log(n_q/17.7)]^2 (Qref/Q)^0.05
+      (T3.4.15) n_q = n sqrt(Q_opt / f_q) / H_opt^0.75   [n in rpm, Q in m3/s, H in m]; f_q = 1 single entry, 2 double
+      (T3.9.10) uncertainty of eta: +/- 0.2 (1 - eta_opt)
+  log is taken as base 10 (to confirm against the book's symbol list). In n_q the flow is per impeller entry
+  (Q/f_q, T3.4.15); in T3.9.1 and T3.9.4 Q is the pump flow. Used here: T3.9.4 for e-XC and HSC3 (double entry), T3.9.1 otherwise; the rated
+  point stands in for the best-efficiency point; the level is multiplied by the mean training shape (the book gives no
+  curve shape). Points outside the stated n_q or Q range are counted by `scope()`.
 """
 import numpy as np
 
@@ -60,6 +76,24 @@ def eu_shape(grid):
     return a * d ** 2 + b * d + 1
 
 
+DOUBLE_ENTRY = {"eXC", "HSC3"}
+
+
+def gulich_nq(Q_m3h, H_m, n_rpm, fq):
+    """Guelich Table 3.4, Eq. (T3.4.15): n_q = n sqrt(Q/f_q) / H^0.75, Q in m3/s."""
+    return n_rpm * np.sqrt(Q_m3h / 3600.0 / fq) / H_m ** 0.75
+
+
+def gulich_eta(Q_m3h, nq, double_entry):
+    """Guelich Table 3.9, Eqs. (T3.9.1) and (T3.9.4): overall efficiency at BEP, in %."""
+    Q = Q_m3h / 3600.0
+    a = np.where(Q <= 1.0, 1.0, 0.5)
+    m = 0.1 * a * (1.0 / Q) ** 0.15 * (45.0 / nq) ** 0.06
+    k, ref = np.where(double_entry, 0.35, 0.3), np.where(double_entry, 17.7, 23.0)
+    eta = 1 - 0.095 * (1.0 / Q) ** m - k * (0.35 - np.log10(nq / ref)) ** 2 * (1.0 / Q) ** 0.05
+    return 100 * eta
+
+
 class Physics:
     def __init__(self, shape, grid, level="mei04", mei=0.40):
         self.shape, self.level, self.mei, self.x = shape, level, mei, np.asarray(grid)
@@ -77,7 +111,11 @@ class Physics:
         fam, typ, nom, ns, _ = self._plate(T)
         rpm = T.rpm.to_numpy()
         ok_speed = ((rpm > 1350) & (rpm < 1550)) | ((rpm > 2800) & (rpm < 3000))
-        return dict(type_in_scope=float(np.mean(np.isin(fam, list(IN_SCOPE_TYPE)))), speed_in_scope=float(np.mean(ok_speed)))
+        de = np.isin(fam, list(DOUBLE_ENTRY))
+        nq = gulich_nq(T.Q_rated.to_numpy(), T.H_rated.to_numpy(), rpm, np.where(de, 2.0, 1.0))
+        g_ok = np.where(de, nq <= 50, nq <= 100) & (T.Q_rated.to_numpy() / 3600.0 >= 0.005)
+        return dict(eu_type_in_scope=float(np.mean(np.isin(fam, list(IN_SCOPE_TYPE)))), eu_speed_in_scope=float(np.mean(ok_speed)),
+                    gulich_in_range=float(np.mean(g_ok)))
 
     def fit(self, T, Y, w=None):
         fam, typ, nom, ns, poly = self._plate(T)
@@ -101,6 +139,10 @@ class Physics:
 
     def eta_bep(self, T):
         fam, typ, nom, ns, poly = self._plate(T)
+        if self.level == "gulich":
+            de = np.isin(fam, list(DOUBLE_ENTRY))
+            nq = gulich_nq(T.Q_rated.to_numpy(), T.H_rated.to_numpy(), T.rpm.to_numpy(), np.where(de, 2.0, 1.0))
+            return np.clip(gulich_eta(T.Q_rated.to_numpy(), nq, de), 5, 95)
         if self.level == "fitc":
             C = np.array([self.C_fit.get(t, np.median(list(self.C_fit.values()))) for t in typ])
         else:
