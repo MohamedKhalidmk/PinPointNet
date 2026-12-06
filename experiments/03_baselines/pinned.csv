@@ -1,0 +1,25 @@
+subset,family,model,val,test,test_part load,test_near BEP,test_overload,note
+all,physics,physics_shape,4.738,5.619,6.178,5.131,5.07,physics winner
+no_exc,physics,physics_shape,4.296,4.742,4.633,4.738,5.074,physics winner
+1710,physics,physics_shape,3.944,3.067,2.551,3.468,4.069,physics winner
+eXC,physics,physics_affinity,4.881,5.175,5.896,4.572,4.143,physics winner
+eNSC,physics,physics_shape,3.778,3.164,3.39,2.839,3.346,physics winner
+eSH,physics,physics_shape,3.749,4.146,1.223,4.135,4.455,physics winner
+eLNE,physics,physics_affinity,4.378,7.616,8.407,6.9,6.619,physics winner
+HSC3,physics,physics_affinity,4.767,10.7,9.028,11.99,13.561,physics winner
+all,linear,linreg_quad,3.375,3.687,4.124,3.225,3.277,linear winner
+no_exc,linear,linreg_quad,3.246,3.631,3.612,3.531,3.839,linear winner
+1710,linear,linreg_quad,2.794,3.999,3.794,4.096,4.748,linear winner
+eXC,linear,linreg_quad,3.258,3.805,4.519,3.126,3.085,linear winner
+eNSC,linear,linreg_quad,2.853,2.623,2.852,2.283,2.713,linear winner
+eSH,linear,linreg_quad,3.187,3.77,1.735,3.808,3.602,linear winner
+eLNE,linear,linreg,3.079,6.49,7.514,5.553,5.238,linear winner
+HSC3,linear,linreg,3.283,30.976,28.453,33.165,33.877,linear winner
+all,ridge,ridge_a0p1,3.371,3.718,4.15,3.255,3.331,ridge winner
+no_exc,ridge,ridge_a0p1,3.234,3.73,3.69,3.652,3.975,ridge winner
+1710,ridge,ridge_a0p1,2.764,3.965,3.767,4.065,4.68,ridge winner
+eXC,ridge,ridge_a0p1,3.242,3.815,4.544,3.131,3.057,ridge winner
+eNSC,ridge,ridge_a1,2.743,2.742,2.942,2.431,2.915,ridge winner
+eSH,ridge,ridge_a0p1,2.677,3.877,2.349,3.909,3.656,ridge winner
+eLNE,ridge,ridge_a1,2.821,6.514,7.841,5.333,4.846,ridge winner
+HSC3,ridge,ridge_a100,4.154,33.271,33.875,32.625,34.668,ridge winner

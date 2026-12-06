@@ -1,0 +1,17 @@
+subset,which,members,seeds,test_mean,test_sd,test_min,test_max
+all,top single,ridge_a0p1,10,3.282,0.225,3.022,3.718
+all,top combination,ridge_a0p1,10,3.282,0.225,3.022,3.718
+no_exc,top single,ridge_a0p1,10,3.107,0.33,2.611,3.73
+no_exc,top combination,ridge_a0p1,10,3.107,0.33,2.611,3.73
+1710,top single,ridge_a0p1,10,3.041,0.82,2.035,3.965
+1710,top combination,ridge_a0p1,10,3.041,0.82,2.035,3.965
+eXC,top single,ridge_a0p1,10,3.27,0.264,2.867,3.815
+eXC,top combination,ridge_a0p1,10,3.27,0.264,2.867,3.815
+eNSC,top single,ridge_a1,10,2.826,0.274,2.421,3.294
+eNSC,top combination,ridge_a1,10,2.826,0.274,2.421,3.294
+eSH,top single,ridge_a0p1,10,2.566,0.536,1.869,3.877
+eSH,top combination,ridge_a0p1,10,2.566,0.536,1.869,3.877
+eLNE,top single,ridge_a1,10,5.43,1.219,2.805,6.514
+eLNE,top combination,linreg + ridge_a1,10,4.788,1.279,2.952,6.472
+HSC3,top single,linreg,10,6.358,8.665,2.791,30.976
+HSC3,top combination,linreg,10,6.358,8.665,2.791,30.976

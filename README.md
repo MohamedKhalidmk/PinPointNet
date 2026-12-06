@@ -31,7 +31,7 @@ The test is simple: does the student beat an identical model trained without a t
 
 Four ways to use the teacher are compared: **multi-task** (predict both curves), **teacher-student** (copy the teacher's predictions), **chained** (predict the head curve, then efficiency), and **shared network** (adapted from π-Distill, ICML 2026, arXiv 2602.04942: one network trained as the teacher when the head curve and diameter are given and as the student when they are masked out, the student also matching the teacher's predictions; first with linear models, then small MLPs). All four run under the same controls.
 
-## 💧 Data
+## Data
 
 <p align="center"><img src="assets/data_cleaning_pipeline.png" width="100%" alt="Data cleaning pipeline: extraction per series, duplicate check, design groups, labels, final counts"></p>
 
@@ -54,13 +54,14 @@ Every test has a README (Question · Setup · Result · Decision). Old runs are 
 |---|---|---|---|
 | 01 | Is the student's input split fair? | no input gives the answer away | split approved |
 | 02 | Does a teacher beat a no-teacher twin? | running | – |
-| 03 | How do plain baselines do from the nameplate? | pending | – |
+| 03 | How do plain baselines do from the nameplate? | ridge 3.7 pts on test (3.3 ± 0.2 over 10 splits), physics laws 5.6 | simple models done; decision pending |
 
 ## 🗺️ Status
 
 - [x] Data: six Xylem series extracted, deduplicated and checked
 - [ ] Teacher test on the combined set
-- [ ] Baselines: physics laws, neural nets, trees, TabPFN
+- [x] Baselines, simple: physics laws, linear regression, ridge (`notebooks/02_baselines.ipynb`)
+- [ ] Baselines: neural nets, trees, TabPFN
 - [ ] Four LUPI variants with all controls (multi-task, teacher-student, chained, shared network)
 - [ ] Expert study with the mechanical engineers
 
@@ -73,6 +74,8 @@ Every test has a README (Question · Setup · Result · Decision). Old runs are 
 | `data/DATA_CARD.md` | Every data decision and why |
 | `src/extract/` | Brochure readers, one per series |
 | `src/build/` | Dedup, labels, design groups |
+| `configs/` | `base_config.py` plus one small config per model and setting |
+| `train.py`, `evaluate.py`, `pin.py`, `ensemble.py` | Train on a subset, score, pin family winners, search ensembles |
 | `src/models/` | Baselines, teacher, student, LUPI variants |
 | `src/eval/` | Splits, metrics, stats tests |
 | `experiments/` | Numbered tests, each with README, config, runs, table |
