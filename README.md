@@ -42,6 +42,7 @@ Four ways to use the teacher are compared: **multi-task** (predict both curves),
 | **Curves** | 1,864 from 258 unique pump designs |
 | **Series** | Goulds 1710, Lowara e-XC, e-NSC, e-SH, e-LNE, B&G HSC3 |
 | **Labels** | Printed best efficiency sets the level, head over power sets the shape |
+| **Physics reference** | Commission Regulation (EU) No 547/2012, Annex III minimum-efficiency polynomial ([EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0547)); Gülich's correlation is not used (to verify from the book) |
 | **Noise floor** | About 1.5 efficiency points between printed and head-over-power efficiency (90th percentile 0.8–1.5 per series); ISO 9906 grade 3B itself allows up to −7 % of efficiency |
 
 `data/processed/` holds digitized Xylem curves. **Remove it before this repo is made public.** Brochures are not included; their links and checksums are in `data/raw/SOURCES.md`.
@@ -54,7 +55,7 @@ Every test has a README (Question · Setup · Result · Decision). Old runs are 
 |---|---|---|---|
 | 01 | Is the student's input split fair? | no input gives the answer away | split approved |
 | 02 | Does a teacher beat a no-teacher twin? | running | – |
-| 03 | How do plain baselines do from the nameplate? | ridge 3.7 pts on test (3.3 ± 0.2 over 10 splits), physics laws 5.6 | simple models done; decision pending |
+| 03 | How do plain baselines do from the nameplate? | linear/ridge 3.3 pts on test (3.4 ± 0.2 over 10 splits), physics (EU 547/2012) 4.2 | simple models done; decision pending |
 
 ## 🗺️ Status
 

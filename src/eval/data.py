@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import splits  # noqa: E402
 import tasks  # noqa: E402
 
 SERIES = ["1710", "eXC", "eNSC", "eSH", "eLNE", "HSC3"]
@@ -28,14 +29,8 @@ def read(path):
 
 
 def test_designs(T, cfg, seed=None):
-    """Fixed held-out designs: TEST_FRACTION of each series' designs (at least one), drawn with SPLIT_SEED."""
-    rng = np.random.default_rng(cfg["SPLIT_SEED"] if seed is None else seed)
-    out = set()
-    for s in SERIES:
-        d = np.array(sorted(T[T.family_series == s].design_group.unique()))
-        k = max(1, int(round(cfg["TEST_FRACTION"] * len(d))))
-        out |= set(rng.choice(d, size=k, replace=False))
-    return out
+    """Fixed held-out test designs: see splits.py (stratified by speed and size within each series)."""
+    return splits.test_designs(T, cfg, seed)
 
 
 def subset(T, name):
@@ -68,6 +63,4 @@ def weights(T, cfg):
 
 
 def folds(groups, k, seed):
-    u = np.array(sorted(set(groups)))
-    f = dict(zip(u, np.random.default_rng(seed).permutation(len(u)) % k))
-    return np.array([f[g] for g in groups])
+    return splits.folds(groups, k, seed)

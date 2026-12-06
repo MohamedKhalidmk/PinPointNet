@@ -14,9 +14,12 @@ BASE = {
     "TASK_SEED":     0,          # rated point: Q_rated = r * Q_BEP, r ~ U(0.8, min(1.1, last drawn point))
     "STUDENT":       ["lnQ", "lnH", "lnn", "lnP"],   # rated flow, rated head, speed, motor rating (nameplate)
 
-    # Splits: whole designs (design_group). One fixed test set never trained on; grouped K-fold for validation.
+    # Splits (src/eval/splits.py): whole designs (design_group). One fixed test set never trained on, drawn per
+    # series and stratified by speed signature and size; every test speed class also appears in training.
+    # Grouped K-fold over the remaining designs for validation.
     "SPLIT_SEED":    0,
     "TEST_FRACTION": 0.20,       # of designs, per series (at least one design per series)
+    "STRATIFY":      ("speed", "size"),
     "N_FOLDS":       5,
     "SEEDS":         list(range(10)),   # for the seed check
 

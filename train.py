@@ -40,7 +40,7 @@ def get_config(model):
 
 def make(cfg):
     if cfg["KIND"] == "physics":
-        return Physics(cfg["SHAPE"], cfg["GRID"])
+        return Physics(cfg["SHAPE"], cfg["GRID"], cfg.get("LEVEL", "mei04"), cfg.get("MEI", 0.40))
     return Linear(cfg["ALPHA"], cfg["DEGREE"])
 
 

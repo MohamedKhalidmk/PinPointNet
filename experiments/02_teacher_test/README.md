@@ -14,6 +14,25 @@
 - Rule for "the teacher clearly beats the student": for the best model, THD error at least 10 % and 0.3 points below S, Wilcoxon signed-rank p < 0.01 across held-out designs (errors averaged over seeds), and THD better in at least 9 of 10 seeds. Only then is a LUPI gain worth chasing.
 - Training uses curves with every target point drawn (1,671 of 1,863); every curve is scored on its drawn points.
 
-**Result.** Pending.
+**Result** (run-01, 31 min; files in `run-01/`: `teacher_vs_student.csv`, `summary_by_model.csv`, `by_series_full.csv`, `teacher_test.png`)
 
-**Decision.** Pending.
+No teacher passes the pre-stated rule, on either dataset or with any model.
+
+| Model | Student S | + diameter | + head curve | Teacher (both) |
+|---|---|---|---|---|
+| Ridge, full | 3.47 | 3.44 | 10.68 | 10.05 |
+| Forest, full | 3.97 | 3.94 | 3.85 | 3.79 |
+| MLP, full | 3.38 | 3.31 | 4.84 | 4.56 |
+| Ridge, no e-XC | 3.31 | 3.27 | 6.79 | 6.27 |
+| Forest, no e-XC | 3.90 | 3.87 | 3.94 | 3.90 |
+| MLP, no e-XC | 3.44 | 3.30 | 5.28 | 5.14 |
+
+Mean training curve (no inputs): 6.66 full, 8.08 without e-XC.
+
+- Diameter adds 0.03–0.15 points (best: MLP, full, 0.07 points, p = 0.001, 10 of 10 seeds). That is real but far below the 0.3-point, 10 % rule.
+- The head curve makes ridge and the MLP much worse. The 15 extra head-curve inputs (225+ quadratic terms for ridge) overfit under the fixed tuning grid. This says more about how the curve was encoded than about its information content.
+- The forest, which copes with many inputs, gains 0.18 points (4.5 %) from the head curve on the full set and nothing without e-XC.
+
+Caveats: this run predates the stratified test split (it uses 5-fold grouped CV over all designs). The head curve entered as 15 raw points.
+
+**Decision.** Pending (mk). Teacher not clearly better as run; LUPI gain is not to be quoted.

@@ -1,17 +1,17 @@
 subset,which,members,seeds,test_mean,test_sd,test_min,test_max
-all,top single,ridge_a0p1,10,3.282,0.225,3.022,3.718
-all,top combination,ridge_a0p1,10,3.282,0.225,3.022,3.718
-no_exc,top single,ridge_a0p1,10,3.107,0.33,2.611,3.73
-no_exc,top combination,ridge_a0p1,10,3.107,0.33,2.611,3.73
-1710,top single,ridge_a0p1,10,3.041,0.82,2.035,3.965
-1710,top combination,ridge_a0p1,10,3.041,0.82,2.035,3.965
-eXC,top single,ridge_a0p1,10,3.27,0.264,2.867,3.815
-eXC,top combination,ridge_a0p1,10,3.27,0.264,2.867,3.815
-eNSC,top single,ridge_a1,10,2.826,0.274,2.421,3.294
-eNSC,top combination,ridge_a1,10,2.826,0.274,2.421,3.294
-eSH,top single,ridge_a0p1,10,2.566,0.536,1.869,3.877
-eSH,top combination,ridge_a0p1,10,2.566,0.536,1.869,3.877
-eLNE,top single,ridge_a1,10,5.43,1.219,2.805,6.514
-eLNE,top combination,linreg + ridge_a1,10,4.788,1.279,2.952,6.472
-HSC3,top single,linreg,10,6.358,8.665,2.791,30.976
-HSC3,top combination,linreg,10,6.358,8.665,2.791,30.976
+all,top single,linreg_quad,10,3.397,0.215,3.235,3.935
+all,top combination,linreg_quad,10,3.397,0.215,3.235,3.935
+no_exc,top single,ridge_a0p1,10,3.148,0.236,2.718,3.496
+no_exc,top combination,linreg_quad + physics_eu_fitc + ridge_a0p1,10,3.09,0.245,2.645,3.443
+1710,top single,physics_eu_fitc,10,3.293,0.353,2.581,3.78
+1710,top combination,physics_eu_fitc,10,3.293,0.353,2.581,3.78
+eXC,top single,ridge_a0p1,10,3.363,0.295,3.007,4.025
+eXC,top combination,ridge_a0p1,10,3.363,0.295,3.007,4.025
+eNSC,top single,ridge_a1,10,2.863,0.316,2.301,3.2
+eNSC,top combination,linreg_quad + physics_eu_fitc + ridge_a1,10,2.781,0.326,2.127,3.145
+eSH,top single,ridge_a0p1,10,2.802,0.274,2.211,3.126
+eSH,top combination,physics_eu_shape + ridge_a0p1,10,2.583,0.187,2.332,2.898
+eLNE,top single,physics_eu,10,3.028,0.315,2.52,3.494
+eLNE,top combination,linreg + physics_eu,10,2.797,0.525,2.089,3.598
+HSC3,top single,linreg_quad,10,3.296,0.354,2.751,3.795
+HSC3,top combination,linreg_quad + physics_eu_fitc,10,3.732,0.594,3.127,4.861
