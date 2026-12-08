@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <!-- PinPointNet icon: an efficiency curve pinned at its peak by one measured point -->
+  <defs>
+    <radialGradient id="pin" cx="38%" cy="32%" r="70%">
+      <stop offset="0" stop-color="#6A6A6A"/><stop offset="0.55" stop-color="#2E2E2E"/><stop offset="1" stop-color="#151515"/>
+    </radialGradient>
+    <linearGradient id="curve" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#A80F33"/><stop offset="0.5" stop-color="#D2183F"/><stop offset="1" stop-color="#A80F33"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E3E8EB"/><stop offset="1" stop-color="#C9D3D8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" rx="160" fill="#F2EDE4"/>
+  <ellipse cx="400" cy="640" rx="262" ry="46" fill="url(#floor)" stroke="#2B2B2B" stroke-width="12"/>
+  <line x1="420" y1="300" x2="420" y2="630" stroke="#24324A" stroke-width="12" stroke-linecap="round" stroke-dasharray="2 26"/>
+  <path d="M210 618 C 260 370, 320 240, 420 240 C 520 240, 590 340, 630 480" fill="none" stroke="#2B2B2B" stroke-width="66" stroke-linecap="round"/>
+  <path d="M210 618 C 260 370, 320 240, 420 240 C 520 240, 590 340, 630 480" fill="none" stroke="url(#curve)" stroke-width="42" stroke-linecap="round"/>
+  <path d="M228 575 C 270 380, 325 262, 420 258" fill="none" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="420" cy="240" r="78" fill="#F2EDE4"/>
+  <circle cx="420" cy="240" r="58" fill="url(#pin)" stroke="#2B2B2B" stroke-width="12"/>
+  <ellipse cx="400" cy="218" rx="20" ry="13" fill="#FFFFFF" fill-opacity="0.75" transform="rotate(-25 400 218)"/>
+</svg>

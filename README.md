@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/pinpointnet.png" width="190" alt="PinPointNet: an efficiency curve with one measured point pinned on it">
+  <img src="assets/pinpointnet.png" width="190" alt="PinPointNet: an efficiency curve, pinned at its peak by one measured point">
 </p>
 
 <h1 align="center">PinPointNet</h1>
