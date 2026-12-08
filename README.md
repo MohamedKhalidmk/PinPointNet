@@ -87,7 +87,7 @@ Every run, with its code, output and per-epoch curves, is in [`notebooks/05_stor
 
 The physics formulas only cover part of the data. Gülich is valid for 83% of curves. The EU formula covers 65% by speed (1450 and 2900 rpm only) and 35% by pump type (end-suction and in-line only, so not e-XC or HSC3). Outside its scope, a formula is extrapolated, so physics results are compared with that in mind.
 
-`data/processed/` holds digitized Xylem curves. **Remove it before this repo is made public.** Brochures are not included; their links and checksums are in `data/raw/SOURCES.md`.
+The digitized Xylem curves (`data/processed/`, `data/interim/`, `data/qc/`) are not in this repo. They are in a private Hugging Face dataset, available on request; with access, `src/eval/fetch_data.py` downloads them into `data/` (token in `HF_TOKEN`). Brochures are not included; their links and checksums are in `data/raw/SOURCES.md`.
 
 ## 📁 What's where
 

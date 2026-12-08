@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fetch_data  # noqa: E402
 import splits  # noqa: E402
 import tasks  # noqa: E402
 
@@ -15,6 +16,7 @@ SERIES = ["1710", "eXC", "eNSC", "eSH", "eLNE", "HSC3"]
 def _data_tag():
     """Short fingerprint of the processed data, so a cached task table is rebuilt when the data changes."""
     import hashlib
+    fetch_data.ensure()                    # data folders come from the private Hugging Face dataset when missing
     h = hashlib.md5()
     for name in ("family_pumps.csv", "family_curves.csv"):
         with open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "data/processed", name), "rb") as fh:
