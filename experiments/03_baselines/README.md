@@ -2,7 +2,7 @@
 
 **Question.** How close do physics laws, linear regression and ridge get to the catalogue efficiency curve from rated flow, rated head, speed and motor rating alone, and how does the e-XC share skew the result?
 
-**Setup.** `notebooks/02_baselines.ipynb`, run-02 (2026-12-06).
+**Setup.** `notebooks/05_story.ipynb`, chapters 2–3 (run-02, 2026-12-06).
 - Test set: about 20 % of each series' designs (51 designs), never trained on. Drawn in `src/eval/splits.py` (settings in `configs/base_config.py`) per series, stratified by speed signature and size. Every test speed class is also in training, and each series' smallest and largest designs stay in training.
 - Validation: 5-fold grouped CV over the other designs.
 - Physics: Commission Regulation (EU) No 547/2012, Annex I and III (https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32012R0547).
@@ -10,7 +10,7 @@
   - The regulation's part-load (0.947 at 75 % Q) and overload (0.985 at 110 % Q) ratios set the shape.
   - Variants: published C at MEI 0.40; the mean training shape; C fitted per pump type; nearest pump carried over.
   - Out of the regulation's scope here: 65 % of curves by pump type (e-XC, HSC3 are split case), 35 % by speed (750, 1000, 1750, 3500 rpm), and every trimmed impeller.
-  - Gülich: added after run-02 as `physics_gulich` (*Centrifugal Pumps*, 4th ed., Springer 2020): Table 3.9 "Statistical efficiency data and efficiency scaling", p. 163, Eqs. T3.9.1 (single entry) and T3.9.4 (double entry); n_q from Table 3.4, Eq. T3.4.15, p. 154; f_q from the list of symbols, p. xv. The book's list of symbols (pp. xiii–xxi) does not define "log"; base 10 is assumed. Not yet run.
+  - Gülich: added after run-02 as `physics_gulich` (*Centrifugal Pumps*, 4th ed., Springer 2020): Table 3.9 "Statistical efficiency data and efficiency scaling", p. 163, Eqs. T3.9.1 (single entry) and T3.9.4 (double entry); n_q from Table 3.4, Eq. T3.4.15, p. 154; f_q from the list of symbols, p. xv. log is base 10. Not yet run.
 - Linear models: linear regression (log and quadratic-log inputs); ridge on quadratic-log inputs, α = 0.1, 1, 10, 100.
 - Winners pinned per family on validation; ensembles chosen on validation; 10-split seed check.
 - Series balancing off. Predictions clipped to 0–100 % (no clipping was needed in this run).

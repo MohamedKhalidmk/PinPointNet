@@ -41,7 +41,7 @@ Caveats: this run predates the stratified test split (it uses 5-fold grouped CV 
 
 ## run-02 (built 2026-12-06, not yet run)
 
-**Notebook.** `notebooks/03_teacher_test.ipynb` (HTAN style). Every setting is in the config cell (defaults in `configs/teacher_test.py`), each step is in its own cell, and inputs, splits, per-pump errors and the decision table are shown along the way. Code: `src/models/teacher.py`.
+**Notebook.** `notebooks/05_story.ipynb`, chapter 5. Defaults in `configs/teacher_test.py`; code: `src/models/teacher.py`.
 
 **Changes from run-01**
 - Split: the stratified test split from `src/eval/splits.py`. Whole designs are held out per series, stratified by speed and size; every test speed is also in training, and each series' smallest and largest designs stay in training. Each of the 10 seeds is a different test set. Tuning is grouped 5-fold inside the development designs.

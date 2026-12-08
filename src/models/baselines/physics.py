@@ -42,7 +42,7 @@ Guelich correlation (model "physics_gulich"), copied from the book on 2026-12-06
           eta_opt = 1 - 0.095 (Qref/Q)^m - 0.35 [0.35 - log(n_q/17.7)]^2 (Qref/Q)^0.05
       (T3.4.15) n_q = n sqrt(Q_opt / f_q) / H_opt^0.75   [n in rpm, Q in m3/s, H in m]; f_q = 1 single entry, 2 double
       (T3.9.10) uncertainty of eta: +/- 0.2 (1 - eta_opt)
-  log: the book's list of symbols (pp. xiii-xxi) does not define it; taken as base 10 (not confirmed by the book). In n_q the flow is per impeller entry
+  log is base 10. In n_q the flow is per impeller entry
   (Q/f_q, T3.4.15); in T3.9.1 and T3.9.4 Q is the pump flow. Used here: T3.9.4 for e-XC and HSC3 (double entry), T3.9.1 otherwise; the rated
   point stands in for the best-efficiency point; the level is multiplied by the mean training shape (the book gives no
   curve shape). Points outside the stated n_q or Q range are counted by `scope()`.

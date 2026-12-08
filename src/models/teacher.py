@@ -1,6 +1,6 @@
 """Experiment 02, run-02: teacher test with the stratified split, shut-off head in the student, and a compact head curve.
 
-Every setting comes from the cfg dict (configs/teacher_test.py, shown and editable in notebooks/03_teacher_test.ipynb).
+Every setting comes from the cfg dict (configs/teacher_test.py; the teacher test is chapter 5 of notebooks/05_story.ipynb).
 Each function is one step of the notebook, so its output can be inspected before the next step runs.
 
 Inputs
