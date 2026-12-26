@@ -41,6 +41,8 @@ These rows are cross-validation, 5 groups × 3 seeds. The final models, the ones
 | Power (% of motor rating) | 3.12 | **1.69** | **1.40** |
 | Head (% of rated head) | 1.29 | **1.06** | **1.02** |
 
+<p align="center"><img src="assets/test_comparison.png" width="88%" alt="Error lower than nameplate only on the 51 test pumps: with 1 point efficiency 47%, power 46%, head 18%; with 2 points 56%, 55%, 21%"></p>
+
 ## 🧭 How it works
 
 <p align="center"><img src="assets/how_it_works.png" width="100%" alt="Training: nameplate plus 0 to K true points, a transformer predicts all 15 points. Test: the same model gets 0, 1 or 2 measured noisy points"></p>
@@ -63,6 +65,10 @@ The hidden points are privileged information in the LUPI sense: there in trainin
 | 3 | 3.27 | 1.91 | 1.80 | 1.77 | 1.46 |
 
 **Takeaway:** hidden points do not lift the nameplate-only ceiling (3.30 → 3.27). They teach one model to use whatever points it is given. The normal transformer cannot use them at all. Training with as many points as you will measure is enough; K = 3 adds nothing over K = 2.
+
+**Final model, 51 test pumps:**
+
+<p align="center"><img src="assets/test_efficiency.png" width="88%" alt="Efficiency error on the 51 test pumps: 3.01, 1.61, 1.33 points with 0, 1 and 2 measured points"></p>
 
 ## ⚡ Power curve
 
@@ -92,6 +98,10 @@ Error in % of the motor rating, mean of 5 groups × 3 seeds, hidden flow points 
 
 **Takeaway:** the same story on both curves. The nameplate alone stays near its ceiling, the normal transformer cannot use measured points, and the hidden-point model cuts the error about in half with one point and by more than half with two.
 
+**Final model, 51 test pumps:**
+
+<p align="center"><img src="assets/test_power.png" width="88%" alt="Power error on the 51 test pumps: 3.12, 1.69, 1.40 % of motor rating with 0, 1 and 2 measured points"></p>
+
 ## 📈 Head curve
 
 The same study a third time, predicting the head curve: head at the 15 flow points, as % of the rated head. Same pumps, nameplate, split, transformer, training and tests.
@@ -118,6 +128,10 @@ The nameplate already pins the head curve at both ends: head at rated flow is 10
 | 2 random points | 1.47 (−55 %) | 1.52 (−56 %) | 1.07 (−24 %) |
 
 **Takeaway:** efficiency and power gain the most from measured points, because the nameplate says little about them. Head is mostly known from the nameplate already, so points add less.
+
+**Final model, 51 test pumps:**
+
+<p align="center"><img src="assets/test_head.png" width="88%" alt="Head error on the 51 test pumps: 1.29, 1.06, 1.02 % of rated head with 0, 1 and 2 measured points"></p>
 
 ## 🗺️ What we tried
 
