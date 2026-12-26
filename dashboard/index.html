@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PinPointNet</title>
+<meta name="claude:search" content="A pump curve predictor. Enter a centrifugal pump's nameplate, pick efficiency, power or head, add up to two measured points per curve, and watch the predicted curves draw in. White page with crimson curves and grey panels, like an engineering calculator or performance-curve tool.">
 <link rel="icon" href="data:image/png;base64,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">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -128,7 +129,7 @@
       <div class="chart k_power"><h2>Shaft power <span>kW</span></h2><svg id="c_power" viewBox="0 0 800 260"></svg></div>
       <div class="chart k_head"><h2>Head <span>m</span></h2><svg id="c_head" viewBox="0 0 800 260"></svg></div>
     </div>
-    <p class="empty" id="empty"></p>
+    <div class="chart" id="emptyChart"><h2>Curves</h2><svg id="c_empty" viewBox="0 0 800 260"></svg></div>
   </section>
 </main>
 
@@ -237,17 +238,31 @@ function draw(svg, cv) {
   }
 }
 let animate = true;
+function drawEmpty(svg, msg) {             // an empty plot window waiting for input
+  const W = 800, Hh = 260, l = 58, r = 16, t = 12, b = 40;
+  let s = "";
+  for (let k = 0; k <= 4; k++) { const y = t + k * (Hh - t - b) / 4; s += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="#ECEEEF"/>`; }
+  s += `<line x1="${l}" x2="${W - r}" y1="${Hh - b}" y2="${Hh - b}" stroke="#4A4A4A"/><line x1="${l}" x2="${l}" y1="${t}" y2="${Hh - b}" stroke="#4A4A4A"/>`;
+  s += `<text x="${(l + W - r) / 2}" y="${Hh - 4}" text-anchor="middle" font-size="12" fill="#5B5B5B">flow (m³/h)</text>`;
+  s += `<text x="${(l + W - r) / 2}" y="${(t + Hh - b) / 2 + 5}" text-anchor="middle" font-size="15" fill="#8A8A8A">${msg}</text>`;
+  svg.innerHTML = s;
+}
 
 function render() {
   const np = plate(), picked = Object.values(on).some(Boolean), ok = valid(np) && picked;
-  $("empty").textContent = !valid(np) ? "Enter the five nameplate values to draw the curves." : "Pick efficiency, power or head to predict.";
+  const msg = !valid(np) ? "Enter the five nameplate values to draw the curve" : "Pick efficiency, power or head to predict";
   document.querySelector(".charts").classList.toggle("many", Object.values(on).filter(Boolean).length > 1);
   for (const c of CURVES) document.querySelectorAll(".k_" + c.key).forEach(e => e.style.display = on[c.key] ? "" : "none");
-  document.querySelector(".charts").style.display = ok ? "" : "none";
+  document.querySelector(".charts").style.display = picked ? "" : "none";
   document.querySelector(".stats").style.display = ok ? "" : "none";
   document.querySelector(".legend").style.display = ok ? "" : "none";
-  $("empty").style.display = ok ? "none" : "";
-  if (!ok) { $("warn").textContent = ""; $("rwarn").textContent = ""; return; }
+  $("emptyChart").style.display = picked ? "none" : "";
+  if (!ok) {
+    $("warn").textContent = ""; $("rwarn").textContent = "";
+    if (!picked) drawEmpty($("c_empty"), msg);
+    for (const c of CURVES) if (on[c.key]) drawEmpty($("c_" + c.key), msg);
+    return;
+  }
   const x = features(np), M = MODELS.eff, names = ["rated flow", "rated head", "speed", "motor rating", "shut-off / rated head"];
   const out = x.map((v, i) => (v < M.x_min[i] || v > M.x_max[i]) ? names[i] : null).filter(Boolean);
   $("warn").textContent = out.length ? `Outside the range of pumps it learned from: ${out.join(", ")}. Treat the curves as a rough guess.` : "";
