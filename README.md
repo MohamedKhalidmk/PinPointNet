@@ -128,6 +128,10 @@ The nameplate already pins the head curve at both ends: head at rated flow is 10
 
 Every run, with its code, output and per-epoch curves, is in [`notebooks/05_story.ipynb`](notebooks/05_story.ipynb).
 
+## 🔭 Future work
+
+- **Confidence per measured point:** let each point carry how sure the engineer is, from a lab-exact test-bench reading to a rough field reading. In training, points get different amounts of noise together with that level, so the model learns how much to trust each one; the dashboard then takes a confidence next to every point.
+
 ## 🧱 Data
 
 <p align="center"><img src="assets/data_cleaning_pipeline.png" width="100%" alt="Data cleaning pipeline: extraction per series, duplicate check, design groups, labels, final counts"></p>
