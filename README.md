@@ -4,7 +4,7 @@
 
 <h1 align="center">PinPointNet</h1>
 
-<p align="center"><b>A pump's full efficiency curve, from its nameplate and one measured point.</b><br>
+<p align="center"><b>A pump's full efficiency, power and head curves, from its nameplate and one or two measured points.</b><br>
 Points hidden during training and one noisy point in the field pin down what the nameplate cannot.</p>
 
 <p align="center">
@@ -14,9 +14,11 @@ Points hidden during training and one noisy point in the field pin down what the
   <img src="https://img.shields.io/badge/license-MIT-B8BEC2?style=flat-square&labelColor=E8ECEE" alt="license">
 </p>
 
+<p align="center"><b><a href="https://pinpointnet-dashboard.vercel.app/">Try it in your browser</a></b></p>
+
 ---
 
-Engineers in the field rarely know how efficient a pump is away from its best point. CFD needs the real geometry and days per pump. PinPointNet predicts the whole efficiency curve of a pump it has never seen. From the nameplate alone every method we tried stops near 3 efficiency points. One or two measured points, even noisy ones, bring the error down to the 1.5-point noise floor of the catalogue data.
+Engineers in the field rarely know how efficient a pump is away from its best point. CFD needs the real geometry and days per pump. PinPointNet predicts the whole efficiency curve of a pump it has never seen, and its power and head curves too. From the nameplate alone every method we tried stops near 3 efficiency points. One or two measured points, even noisy ones, bring the error down to the 1.5-point noise floor of the catalogue data.
 
 ## ⚙️ At a glance
 
@@ -24,12 +26,20 @@ Engineers in the field rarely know how efficient a pump is away from its best po
 |---|---|
 | **Data** | 1,864 curves from 258 unique designs, six Xylem series |
 | **Input** | Nameplate: rated flow and head, speed, motor rating, shut-off head |
-| **Output** | Efficiency at 15 flow points, 40 % to 110 % of rated flow |
+| **Output** | Efficiency, power or head at 15 flow points, 40 % to 110 % of rated flow |
 | **Nameplate only** | 3.06 points at best, over 5 groups × 3 seeds |
 | **+ 1 noisy measured point** | **1.81** |
 | **+ 2 noisy measured points** | **1.47**, at the 1.5-point noise floor |
 | **Power curve, same model** | 3.49 → **1.83** → **1.52** % of motor rating with 0, 1, 2 points |
 | **Head curve, same model** | 1.40 → **1.16** → **1.07** % of rated head with 0, 1, 2 points |
+
+These rows are cross-validation, 5 groups × 3 seeds. The final models, the ones in the dashboard, were tested on 51 pump designs kept out of training:
+
+| Final model, 51 test pumps | 0 points | 1 point | 2 points |
+|---|---:|---:|---:|
+| Efficiency (points) | 3.01 | **1.61** | **1.33** |
+| Power (% of motor rating) | 3.12 | **1.69** | **1.40** |
+| Head (% of rated head) | 1.29 | **1.06** | **1.02** |
 
 ## 🧭 How it works
 
@@ -128,8 +138,13 @@ The nameplate already pins the head curve at both ends: head at rated flow is 10
 
 Every run, with its code, output and per-epoch curves, is in [`notebooks/05_story.ipynb`](notebooks/05_story.ipynb).
 
+## 🖥️ Dashboard
+
+[pinpointnet-dashboard.vercel.app](https://pinpointnet-dashboard.vercel.app/) runs the three final models in the browser. Pick efficiency, power or head, enter the nameplate and up to two measured points, and the curve is drawn through them. It holds the model weights only, no catalogue data. The code is in [`dashboard/`](dashboard/).
+
 ## 🔭 Future work
 
+- **New CFD dataset:** the mechanical engineering side runs CFD simulations to build a new set of full pump curves, and the model is tested against it.
 - **Confidence per measured point:** let each point carry how sure the engineer is, from a lab-exact test-bench reading to a rough field reading. In training, points get different amounts of noise together with that level, so the model learns how much to trust each one; the dashboard then takes a confidence next to every point.
 
 ## 🧱 Data
@@ -168,6 +183,7 @@ The digitized Xylem curves (`data/processed/`, `data/interim/`, `data/qc/`) are 
 | `train.py`, `evaluate.py`, `pin.py`, `ensemble.py` | Train on a subset, score, pin family winners, search ensembles |
 | `src/models/` | Baselines, teacher, student, peak tests |
 | `src/eval/` | Splits, metrics, stats tests |
+| `dashboard/` | The web dashboard, one static page with the three final models |
 | `experiments/` | Numbered tests, each with README, config, runs, table |
 | `design/` | Theme, logo source, diagram and chart styles |
 | `assets/` | Images used in this README |
