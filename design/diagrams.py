@@ -213,6 +213,7 @@ ALL = {"split": split, "mlp64": lambda: mlp(64, "Student network"), "teacher": t
        "tfpeakteach": lambda: tf_teacher("Nameplate + real peak", "Nameplate only", None, "Transformer teacher that knows the peak"),
        "hidden": hidden_train,
        "roadmap": roadmap,
+       "power": lambda: chain("Same study, only the target changes", [("Nameplate", "the same 5 values"), ("+ 0 … K power points", "hidden-point training"), ("Same transformer", "same split, same settings"), ("Power curve", "% of motor rating, 15 points")]),
        "peaktests": lambda: chain("The peak tests, on all 5 groups", [("Nameplate", "± plate values"), ("Peak model", "linear, net, physics, GP"), ("Curve model", "linear or 16 × 16 net"), ("Efficiency curve", "15 flow points")]),
        "plateleak": lambda: chain("Why the plate values give the answer away", [("Brochure ηp", "printed hydraulic efficiency"), ("Our label curve", "scaled so its peak = ηp"), ("ηp as an input", "the student gets its peak")]),
        "tfplain": lambda: chain("Transformer, nameplate only", [("Nameplate token", None), ("15 empty point tokens", "nothing shown"), ("2 attention layers", "2 heads, width 32"), ("Efficiency curve", "15 flow points")])}

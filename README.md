@@ -28,6 +28,7 @@ Engineers in the field rarely know how efficient a pump is away from its best po
 | **Nameplate only** | 3.06 points at best, over 5 groups × 3 seeds |
 | **+ 1 noisy measured point** | **1.81** |
 | **+ 2 noisy measured points** | **1.47**, at the 1.5-point noise floor |
+| **Power curve, same model** | 3.49 → **1.83** → **1.52** % of motor rating with 0, 1, 2 points |
 
 ## 🧭 How it works
 
@@ -52,6 +53,34 @@ The hidden points are privileged information in the LUPI sense: there in trainin
 
 **Takeaway:** hidden points do not lift the nameplate-only ceiling (3.30 → 3.27). They teach one model to use whatever points it is given. The normal transformer cannot use them at all. Training with as many points as you will measure is enough; K = 3 adds nothing over K = 2.
 
+## ⚡ Power curve
+
+The same study again, with one change: the model predicts the power curve instead of the efficiency curve. Same pumps, nameplate, split, transformer, training and tests.
+
+<p align="center"><img src="assets/power_study.png" width="100%" alt="Nameplate plus 0 to K power points, the same transformer, the power curve at 15 points as % of the motor rating"></p>
+
+- **Target:** shaft power at the 15 flow points, as % of the nameplate motor rating, so small and big pumps share one scale
+- **Measured points:** noise of 1.5 on that scale, to match the efficiency study (our choice, not a standard)
+
+| Trained with (K) | 0 points | 1 point, near rated | 1 point, random | 2 points, near rated | 2 points, random |
+|---|---:|---:|---:|---:|---:|
+| 0, normal transformer | 3.49 | 3.61 | 4.04 | 3.73 | 4.52 |
+| 1 | 3.47 | 1.98 | 1.84 | 1.90 | 1.69 |
+| **2** | **3.49** | **1.96** | **1.83** | **1.86** | **1.52** |
+| 3 | 3.50 | 1.97 | 1.85 | 1.88 | 1.52 |
+
+Error in % of the motor rating, mean of 5 groups × 3 seeds, hidden flow points only.
+
+<p align="center"><img src="assets/power_vs_efficiency.png" width="88%" alt="Error lower than nameplate only, K = 2: efficiency 1%, 45%, 55%; power 0%, 48%, 56%"></p>
+
+| K = 2, tested with | Efficiency error (pts) | Power error (% of motor) |
+|---|---:|---:|
+| 0 points | 3.27 | 3.49 |
+| 1 random point | 1.81 (−45 %) | 1.83 (−48 %) |
+| 2 random points | 1.47 (−55 %) | 1.52 (−56 %) |
+
+**Takeaway:** the same story on both curves. The nameplate alone stays near its ceiling, the normal transformer cannot use measured points, and the hidden-point model cuts the error about in half with one point and by more than half with two.
+
 ## 🗺️ What we tried
 
 <p align="center"><img src="assets/roadmap.png" width="100%" alt="Fifteen steps in order, from physics formulas and simple models to teachers, peak models, transformers and measured points"></p>
@@ -66,6 +95,7 @@ The hidden points are privileged information in the LUPI sense: there in trainin
 | Peak models (physics inputs, Gaussian process), all 5 groups | 3.06 vs 3.23 | real but too small for the rule |
 | The same ideas as transformers | all near 3.3 | no gain |
 | **Measured points** | **1 point 1.81, 2 points 1.47** | **the only big step** |
+| **The same study on the power curve** | **1 point 1.83, 2 points 1.52 (% of motor)** | **the same gain** |
 
 Every run, with its code, output and per-epoch curves, is in [`notebooks/05_story.ipynb`](notebooks/05_story.ipynb).
 
@@ -94,6 +124,7 @@ The digitized Xylem curves (`data/processed/`, `data/interim/`, `data/qc/`) are 
 | Path | What it holds |
 |---|---|
 | `notebooks/05_story.ipynb` | The whole study, in the order it was run |
+| `notebooks/06_power_story.ipynb` | The same hidden-point study on the power curve |
 | `data/raw/` | Source list and checksums only, no brochures |
 | `data/processed/` | Clean curves, one row per point (private) |
 | `data/DATA_CARD.md` | Every data decision and why |
