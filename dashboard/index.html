@@ -240,16 +240,20 @@ function draw(svg, cv) {
 }
 let animate = true;
 function size(svg) { const W = Math.max(300, svg.clientWidth || 800), Hh = Math.max(200, svg.clientHeight || 280); svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); return [W, Hh]; }
-function fitCharts() {                     // the charts share the screen height that is left
-  const n = Math.max(1, Object.values(on).filter(Boolean).length), box = document.querySelector(".charts");
+function fitCharts() {                     // fill the screen: scale the whole layout up to the window height, charts take what is left
+  const main = document.querySelector("main"), n = Math.max(1, Object.values(on).filter(Boolean).length), box = document.querySelector(".charts");
   const vis = box.style.display === "none" ? $("emptyChart") : box;
+  main.style.zoom = 1;
   if (window.innerWidth <= 860) { document.documentElement.style.setProperty("--ch", "280px"); return; }
-  const top = vis.getBoundingClientRect().top + window.scrollY;
-  const per = (window.innerHeight - top - 40 - (n - 1) * 18) / n - 64;
-  const wide = vis.getBoundingClientRect().width * (n > 1 && window.innerWidth >= 1700 ? 0.5 : 1);
-  const left = document.querySelector("main > section").getBoundingClientRect().bottom + window.scrollY;
-  const align = (left - top - (n - 1) * 18) / n - 64;              // end level with the left column
-  document.documentElement.style.setProperty("--ch", Math.round(Math.max(240, Math.min(per, Math.max(wide * 0.5, align)))) + "px");
+  document.documentElement.style.setProperty("--ch", "240px");
+  const m = main.getBoundingClientRect(), mt = m.top + window.scrollY;
+  const leftH = document.querySelector("main > section").getBoundingClientRect().bottom + window.scrollY - mt;
+  const chartTop = vis.getBoundingClientRect().top + window.scrollY - mt;
+  const room = window.innerHeight - mt - 24;
+  const z = Math.min(1.5, Math.max(1, room / (leftH + 40)));
+  const per = (room / z - chartTop - 40 - (n - 1) * 18) / n - 64;
+  document.documentElement.style.setProperty("--ch", Math.round(Math.max(240, per)) + "px");
+  main.style.zoom = z;
 }
 function drawEmpty(svg, msg) {             // an empty plot window waiting for input
   const [W, Hh] = size(svg), l = 58, r = 16, t = 12, b = 40;
