@@ -22,6 +22,9 @@
   header .tag { margin-left: auto; color: var(--ink2); font-size: clamp(14px, 1vw, 18px); }
   main { display: grid; grid-template-columns: minmax(340px, 34%) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); padding: 24px max(2.5vw, 16px) 40px; }
   main > section { min-width: 0; }
+  main > section:first-child { display: flex; flex-direction: column; }
+  main > section:first-child .panel:last-child { flex: 1; margin-bottom: 0; }
+  @media (max-width: 860px) { main > section:first-child .panel:last-child { margin-bottom: 18px; } }
   @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } header { padding: 16px; flex-wrap: wrap; } header .tag { margin-left: 0; width: 100%; } }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
   h2 { font-size: 18px; margin: 0 0 12px; font-weight: 700; }
@@ -244,7 +247,9 @@ function fitCharts() {                     // the charts share the screen height
   const top = vis.getBoundingClientRect().top + window.scrollY;
   const per = (window.innerHeight - top - 40 - (n - 1) * 18) / n - 64;
   const wide = vis.getBoundingClientRect().width * (n > 1 && window.innerWidth >= 1700 ? 0.5 : 1);
-  document.documentElement.style.setProperty("--ch", Math.round(Math.max(240, Math.min(per, wide * 0.5))) + "px");   // never taller than half its width
+  const left = document.querySelector("main > section").getBoundingClientRect().bottom + window.scrollY;
+  const align = (left - top - (n - 1) * 18) / n - 64;              // end level with the left column
+  document.documentElement.style.setProperty("--ch", Math.round(Math.max(240, Math.min(per, Math.max(wide * 0.5, align)))) + "px");
 }
 function drawEmpty(svg, msg) {             // an empty plot window waiting for input
   const [W, Hh] = size(svg), l = 58, r = 16, t = 12, b = 40;
@@ -252,7 +257,10 @@ function drawEmpty(svg, msg) {             // an empty plot window waiting for i
   for (let k = 0; k <= 4; k++) { const y = t + k * (Hh - t - b) / 4; s += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="#ECEEEF"/>`; }
   s += `<line x1="${l}" x2="${W - r}" y1="${Hh - b}" y2="${Hh - b}" stroke="#4A4A4A"/><line x1="${l}" x2="${l}" y1="${t}" y2="${Hh - b}" stroke="#4A4A4A"/>`;
   s += `<text x="${(l + W - r) / 2}" y="${Hh - 4}" text-anchor="middle" font-size="12" fill="#5B5B5B">flow (m³/h)</text>`;
-  s += `<text x="${(l + W - r) / 2}" y="${(t + Hh - b) / 2 + 5}" text-anchor="middle" font-size="15" fill="#8A8A8A">${msg}</text>`;
+  const fs = W < 560 ? 13 : 15, room = (W - l - r - 24) / (fs * 0.55), lines = [];   // wrap the note to the plot's width
+  for (const w of msg.split(" ")) { if (lines.length && (lines[lines.length - 1] + " " + w).length <= room) lines[lines.length - 1] += " " + w; else lines.push(w); }
+  const cx = (l + W - r) / 2, cy = (t + Hh - b) / 2 - (lines.length - 1) * fs * 0.65;
+  s += `<text text-anchor="middle" font-size="${fs}" fill="#8A8A8A">` + lines.map((ln, i) => `<tspan x="${cx}" y="${cy + 5 + i * fs * 1.3}">${ln}</tspan>`).join("") + `</text>`;
   svg.innerHTML = s;
 }
 
