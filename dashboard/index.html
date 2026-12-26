@@ -40,11 +40,9 @@
   .rhead2 span { font-size: 12px; color: var(--ink2); }
   .pt2 button { padding: 0; border-color: var(--line); color: var(--ink3); }
   .chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .chip { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink2); font-weight: 600; font-size: 14px; transition: all .2s; }
+  .chip { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink2); font-weight: 600; font-size: 14px; transition: background-color .2s, color .2s, border-color .2s; }
   .chip:hover { border-color: var(--accent); color: var(--accent); background: #fff; }
   .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
-  .chart { animation: rise .45s ease-out; }
-  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
   .empty { color: var(--ink2); font-size: 15px; margin-top: 30px; }
   button:disabled { opacity: .4; cursor: default; }
   .pt button { padding: 0; border-color: var(--line); color: var(--ink3); }
@@ -245,7 +243,8 @@ function fitCharts() {                     // the charts share the screen height
   if (window.innerWidth <= 860) { document.documentElement.style.setProperty("--ch", "280px"); return; }
   const top = vis.getBoundingClientRect().top + window.scrollY;
   const per = (window.innerHeight - top - 40 - (n - 1) * 18) / n - 64;
-  document.documentElement.style.setProperty("--ch", Math.max(240, Math.round(per)) + "px");
+  const wide = vis.getBoundingClientRect().width * (n > 1 && window.innerWidth >= 1700 ? 0.5 : 1);
+  document.documentElement.style.setProperty("--ch", Math.round(Math.max(240, Math.min(per, wide * 0.5))) + "px");   // never taller than half its width
 }
 function drawEmpty(svg, msg) {             // an empty plot window waiting for input
   const [W, Hh] = size(svg), l = 58, r = 16, t = 12, b = 40;
