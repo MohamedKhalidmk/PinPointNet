@@ -29,6 +29,7 @@ Engineers in the field rarely know how efficient a pump is away from its best po
 | **+ 1 noisy measured point** | **1.81** |
 | **+ 2 noisy measured points** | **1.47**, at the 1.5-point noise floor |
 | **Power curve, same model** | 3.49 → **1.83** → **1.52** % of motor rating with 0, 1, 2 points |
+| **Head curve, same model** | 1.40 → **1.16** → **1.07** % of rated head with 0, 1, 2 points |
 
 ## 🧭 How it works
 
@@ -81,6 +82,33 @@ Error in % of the motor rating, mean of 5 groups × 3 seeds, hidden flow points 
 
 **Takeaway:** the same story on both curves. The nameplate alone stays near its ceiling, the normal transformer cannot use measured points, and the hidden-point model cuts the error about in half with one point and by more than half with two.
 
+## 📈 Head curve
+
+The same study a third time, predicting the head curve: head at the 15 flow points, as % of the rated head. Same pumps, nameplate, split, transformer, training and tests.
+
+<p align="center"><img src="assets/head_study.png" width="100%" alt="Nameplate plus 0 to K head points, the same transformer, the head curve at 15 points as % of the rated head"></p>
+
+| Trained with (K) | 0 points | 1 point, near rated | 1 point, random | 2 points, near rated | 2 points, random |
+|---|---:|---:|---:|---:|---:|
+| 0, normal transformer | 1.40 | 1.76 | 2.18 | 2.01 | 2.59 |
+| 1 | 1.38 | 1.47 | 1.18 | 1.56 | 1.15 |
+| **2** | **1.38** | **1.47** | **1.16** | **1.59** | **1.07** |
+| 3 | 1.39 | 1.48 | 1.15 | 1.65 | 1.04 |
+
+Error in % of the rated head, mean of 5 groups × 3 seeds, hidden flow points only.
+
+The nameplate already pins the head curve at both ends: head at rated flow is 100 % by definition, and the shut-off head is on the plate. So the nameplate alone is close (1.40), below the 1.5 noise on a measured point. Random measured points still help (−24 % with two); points near rated flow do not.
+
+<p align="center"><img src="assets/three_curves.png" width="88%" alt="Error lower than nameplate only, K = 2: efficiency 1%, 45%, 55%; power 0%, 48%, 56%; head 1%, 17%, 24%"></p>
+
+| K = 2, tested with | Efficiency (pts) | Power (% of motor) | Head (% of rated) |
+|---|---:|---:|---:|
+| 0 points | 3.27 | 3.49 | 1.38 |
+| 1 random point | 1.81 (−45 %) | 1.83 (−48 %) | 1.16 (−17 %) |
+| 2 random points | 1.47 (−55 %) | 1.52 (−56 %) | 1.07 (−24 %) |
+
+**Takeaway:** efficiency and power gain the most from measured points, because the nameplate says little about them. Head is mostly known from the nameplate already, so points add less.
+
 ## 🗺️ What we tried
 
 <p align="center"><img src="assets/roadmap.png" width="100%" alt="Fifteen steps in order, from physics formulas and simple models to teachers, peak models, transformers and measured points"></p>
@@ -96,6 +124,7 @@ Error in % of the motor rating, mean of 5 groups × 3 seeds, hidden flow points 
 | The same ideas as transformers | all near 3.3 | no gain |
 | **Measured points** | **1 point 1.81, 2 points 1.47** | **the only big step** |
 | **The same study on the power curve** | **1 point 1.83, 2 points 1.52 (% of motor)** | **the same gain** |
+| **The same study on the head curve** | **0 points 1.40, 2 points 1.07 (% of rated head)** | **already close from the nameplate** |
 
 Every run, with its code, output and per-epoch curves, is in [`notebooks/05_story.ipynb`](notebooks/05_story.ipynb).
 
@@ -125,6 +154,7 @@ The digitized Xylem curves (`data/processed/`, `data/interim/`, `data/qc/`) are 
 |---|---|
 | `notebooks/05_story.ipynb` | The whole study, in the order it was run |
 | `notebooks/06_power_story.ipynb` | The same hidden-point study on the power curve |
+| `notebooks/07_head_story.ipynb` | The same hidden-point study on the head curve |
 | `data/raw/` | Source list and checksums only, no brochures |
 | `data/processed/` | Clean curves, one row per point (private) |
 | `data/DATA_CARD.md` | Every data decision and why |

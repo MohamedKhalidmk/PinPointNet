@@ -17,7 +17,7 @@ def hi_res(fig):
 
 
 diagrams.png = hi_res                                   # same drawings as the notebook, sharper
-for name, key in [("how_it_works.png", "hidden"), ("roadmap.png", "roadmap"), ("power_study.png", "power")]:
+for name, key in [("how_it_works.png", "hidden"), ("roadmap.png", "roadmap"), ("power_study.png", "power"), ("head_study.png", "headc")]:
     open(os.path.join(OUT, name), "wb").write(base64.b64decode(diagrams.ALL[key]()))
 
 # results: mean of 5 validation groups x 3 seeds, hidden flow points only, measured points carry noise 1.5
@@ -50,4 +50,17 @@ ax.set_xticks(list(x)); ax.set_xticklabels(list(eff)); ax.set_ylim(0, 70)
 ax.set_ylabel("% lower error than nameplate only"); style.clean(ax); ax.legend(frameon=False, loc="upper left")
 plt.subplots_adjust(top=0.82)
 fig.savefig(os.path.join(OUT, "power_vs_efficiency.png"), dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)
+# efficiency, power and head: K = 2 against the normal transformer with the nameplate only (05 ch 15, 06, 07)
+head = {"0 points": (1.40, 1.38), "1 random point": (1.40, 1.16), "2 random points": (1.40, 1.07)}
+fig, ax = plt.subplots(figsize=(11, 4.8))
+style.header(fig, "Efficiency, power and head: the gain from measured points")
+x = range(3); w = 0.26
+for dx, (name, d, col) in zip([-w, 0, w], [("efficiency", eff, style.BOX), ("power", pow_, style.ACCENT), ("head", head, style.INK2)]):
+    v = [100 * (b - k) / b for b, k in d.values()]
+    ax.bar([i + dx for i in x], v, w, color=col, edgecolor=style.EDGE, label=name)
+    for i, vi in zip(x, v): ax.text(i + dx, max(vi, 0) + 1.2, f"{vi:.0f}%", ha="center", fontsize=11, weight="bold", color=style.INK)
+ax.set_xticks(list(x)); ax.set_xticklabels(list(eff)); ax.set_ylim(0, 70)
+ax.set_ylabel("% lower error than nameplate only"); style.clean(ax); ax.legend(frameon=False, loc="upper left")
+plt.subplots_adjust(top=0.82)
+fig.savefig(os.path.join(OUT, "three_curves.png"), dpi=200, bbox_inches="tight", facecolor="white"); plt.close(fig)
 print("written:", sorted(os.listdir(OUT)))
