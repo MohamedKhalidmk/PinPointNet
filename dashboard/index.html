@@ -17,15 +17,15 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, sans-serif; font-size: 15px; }
   header { display: flex; align-items: center; gap: 14px; padding: 22px max(2.5vw, 16px) 18px; border-bottom: 3px solid var(--accent); }
-  header img { width: 40px; height: 40px; }
-  header h1 { margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
-  header .tag { margin-left: auto; color: var(--ink2); font-size: 14px; }
-  main { display: grid; grid-template-columns: minmax(320px, 28%) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); padding: 24px max(2.5vw, 16px) 40px; }
+  header img { width: clamp(40px, 3.6vw, 76px); height: auto; }
+  header h1 { margin: 0; font-size: clamp(26px, 2.6vw, 48px); font-weight: 700; letter-spacing: -0.01em; }
+  header .tag { margin-left: auto; color: var(--ink2); font-size: clamp(14px, 1vw, 18px); }
+  main { display: grid; grid-template-columns: minmax(340px, 34%) minmax(0, 1fr); gap: clamp(16px, 2vw, 32px); padding: 24px max(2.5vw, 16px) 40px; }
   main > section { min-width: 0; }
   @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); padding: 16px; } header { padding: 16px; flex-wrap: wrap; } header .tag { margin-left: 0; width: 100%; } }
   .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 18px; }
   h2 { font-size: 18px; margin: 0 0 12px; font-weight: 700; }
-  label.field { display: grid; grid-template-columns: 1fr 120px 52px; align-items: center; gap: 8px; margin: 8px 0; color: var(--ink2); font-size: 14px; }
+  label.field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(110px, 46%) 52px; align-items: center; gap: 8px; margin: 8px 0; color: var(--ink2); font-size: 14px; }
   input[type=number] { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; font: inherit; color: var(--ink); background: #fff; }
   input[type=number]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
   .unit { color: var(--ink3); font-size: 13px; }
@@ -55,7 +55,7 @@
   .chart { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 6px; }
   .chart h2 { display: flex; justify-content: space-between; align-items: baseline; }
   .chart h2 span { font-size: 13px; font-weight: 500; color: var(--ink2); }
-  svg { width: 100%; height: auto; display: block; }
+  svg { width: 100%; height: var(--ch, 280px); display: block; }
   .legend { display: flex; flex-wrap: wrap; gap: 16px; color: var(--ink2); font-size: 13px; margin: 2px 0 8px; }
   .legend i { display: inline-block; width: 18px; height: 3px; vertical-align: middle; margin-right: 6px; }
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
@@ -125,11 +125,11 @@
       <span id="lg_pts"><i style="background:var(--accent); height:9px; width:9px; border-radius:50%"></i>Your measured points</span>
     </div>
     <div class="charts">
-      <div class="chart k_eff"><h2>Efficiency <span>%</span></h2><svg id="c_eff" viewBox="0 0 800 260"></svg></div>
-      <div class="chart k_power"><h2>Shaft power <span>kW</span></h2><svg id="c_power" viewBox="0 0 800 260"></svg></div>
-      <div class="chart k_head"><h2>Head <span>m</span></h2><svg id="c_head" viewBox="0 0 800 260"></svg></div>
+      <div class="chart k_eff"><h2>Efficiency <span>%</span></h2><svg id="c_eff"></svg></div>
+      <div class="chart k_power"><h2>Shaft power <span>kW</span></h2><svg id="c_power"></svg></div>
+      <div class="chart k_head"><h2>Head <span>m</span></h2><svg id="c_head"></svg></div>
     </div>
-    <div class="chart" id="emptyChart"><h2>Curves</h2><svg id="c_empty" viewBox="0 0 800 260"></svg></div>
+    <div class="chart" id="emptyChart"><h2>Curves</h2><svg id="c_empty"></svg></div>
   </section>
 </main>
 
@@ -215,7 +215,7 @@ function curve(c, np) {
 function nice(lo, hi) { const span = hi - lo || 1, step0 = span / 4, mag = 10 ** Math.floor(Math.log10(step0)), s = [1, 2, 2.5, 5, 10].map(m => m * mag).find(m => m >= step0); return { lo: Math.floor(lo / s) * s, hi: Math.ceil(hi / s) * s, step: s }; }
 function fmt(v) { const a = Math.abs(v); return a >= 100 ? v.toFixed(0) : a >= 10 ? v.toFixed(1) : v.toFixed(2); }
 function draw(svg, cv) {
-  const W = 800, Hh = 260, l = 58, r = 16, t = 12, b = 40, show = cv.pts.length > 0;
+  const [W, Hh] = size(svg), l = 58, r = 16, t = 12, b = 40, show = cv.pts.length > 0;
   const all = cv.ys.concat(show ? cv.base : [], cv.pts.map(p => p[1]));
   const yr = nice(Math.min(...all), Math.max(...all)), xr = nice(cv.qg[0], cv.qg[cv.qg.length - 1]);
   const X = v => l + (v - xr.lo) / (xr.hi - xr.lo) * (W - l - r), Y = v => t + (1 - (v - yr.lo) / (yr.hi - yr.lo)) * (Hh - t - b);
@@ -238,8 +238,17 @@ function draw(svg, cv) {
   }
 }
 let animate = true;
+function size(svg) { const W = Math.max(300, svg.clientWidth || 800), Hh = Math.max(200, svg.clientHeight || 280); svg.setAttribute("viewBox", `0 0 ${W} ${Hh}`); return [W, Hh]; }
+function fitCharts() {                     // the charts share the screen height that is left
+  const n = Math.max(1, Object.values(on).filter(Boolean).length), box = document.querySelector(".charts");
+  const vis = box.style.display === "none" ? $("emptyChart") : box;
+  if (window.innerWidth <= 860) { document.documentElement.style.setProperty("--ch", "280px"); return; }
+  const top = vis.getBoundingClientRect().top + window.scrollY;
+  const per = (window.innerHeight - top - 40 - (n - 1) * 18) / n - 64;
+  document.documentElement.style.setProperty("--ch", Math.max(240, Math.round(per)) + "px");
+}
 function drawEmpty(svg, msg) {             // an empty plot window waiting for input
-  const W = 800, Hh = 260, l = 58, r = 16, t = 12, b = 40;
+  const [W, Hh] = size(svg), l = 58, r = 16, t = 12, b = 40;
   let s = "";
   for (let k = 0; k <= 4; k++) { const y = t + k * (Hh - t - b) / 4; s += `<line x1="${l}" x2="${W - r}" y1="${y}" y2="${y}" stroke="#ECEEEF"/>`; }
   s += `<line x1="${l}" x2="${W - r}" y1="${Hh - b}" y2="${Hh - b}" stroke="#4A4A4A"/><line x1="${l}" x2="${l}" y1="${t}" y2="${Hh - b}" stroke="#4A4A4A"/>`;
@@ -257,6 +266,7 @@ function render() {
   document.querySelector(".stats").style.display = ok ? "" : "none";
   document.querySelector(".legend").style.display = ok ? "" : "none";
   $("emptyChart").style.display = picked ? "none" : "";
+  fitCharts();
   if (!ok) {
     $("warn").textContent = ""; $("rwarn").textContent = "";
     if (!picked) drawEmpty($("c_empty"), msg);
@@ -323,6 +333,8 @@ window.selfCheck = () => CURVES.map(c => {
   return `${c.key}: largest difference ${worst.toExponential(1)}`;
 });
 
+let rz = null;
+window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { animate = false; render(); }, 150); });
 chipsUI(); pointsUI(); render();
 </script>
 </body>
